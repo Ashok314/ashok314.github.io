@@ -117,6 +117,33 @@ image: /assets/cooking/recipe-slug.jpg
 
 ---
 
+## Add a book or film review
+
+Add one Markdown file per title in `_books/` or `_films/`. The filename
+becomes the page slug. The Markdown body is your review.
+
+- Books require `title` and `book_author`. Optional fields include `subtitle`,
+  `read_on`, `preview_url`, `height_mm`, `thickness_mm`, and `pages`.
+  The bookshelf estimates thickness from page count when needed. Set
+  `spine_width` and `spine_height` to override the estimated SVG dimensions.
+  Use quoted hex values for `spine_color` and `spine_ink` (background and
+  text). An optional `spine_author_ink` overrides the author text color.
+- Films require `title` and `year`. Optional fields include `director`,
+  `runtime_minutes`, `watched_on`, `imdb_url`, and `trailer_url`.
+- Both accept `genres` (a list of existing genre labels), `summary`,
+  `image_url` (a direct public HTTPS image URL), and `source_url`.
+  Write optional dates as quoted `"YYYY-MM-DD"` strings.
+
+See `_books/team-geek.md` and `_films/interstellar.md` for examples. Entries
+appear on the shelves automatically. YouTube trailer links open in the TV
+when its screen is large enough for the player.
+
+Bookshelf TODO: When the collection grows, arrange the books in multiple
+compartments like a physical bookcase. Each compartment should hold several
+books and let readers select a title directly from its spine.
+
+---
+
 ## Deploy
 
 ```bash

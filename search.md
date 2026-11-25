@@ -17,6 +17,8 @@ lang: ja
         <option value="page" data-ui-section="search" data-ui-key="pages">{{ ui.search.pages }}</option>
         <option value="tech" data-ui-section="search" data-ui-key="tech">{{ ui.search.tech }}</option>
         <option value="recipe" data-ui-section="search" data-ui-key="recipes">{{ ui.search.recipes }}</option>
+        <option value="book" data-ui-section="pages" data-ui-key="books_title">{{ ui.pages.books_title }}</option>
+        <option value="film" data-ui-section="pages" data-ui-key="films_title">{{ ui.pages.films_title }}</option>
         <option value="poem" data-ui-section="search" data-ui-key="poems">{{ ui.search.poems }}</option>
         <option value="free-writing" data-ui-section="search" data-ui-key="free_writing">{{ ui.search.free_writing }}</option>
       </select>
@@ -58,6 +60,22 @@ lang: ja
 {% for item in site.cooking %}
   {% unless first_search_item %},{% endunless %}
   {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":"recipe","lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ item.date | date: '%Y-%m-%d' | jsonify }},"content":{{ item.tagline | append: ' ' | append: item.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+  {% assign first_search_item = false %}
+{% endfor %}
+{% assign reviews = site.books | concat: site.films %}
+{% for item in reviews %}
+  {% if item.collection == 'books' %}
+    {% assign review_type = 'book' %}
+    {% assign review_date = item.read_on %}
+    {% assign creator = item.book_author %}
+  {% else %}
+    {% assign review_type = 'film' %}
+    {% assign review_date = item.watched_on %}
+    {% assign creator = item.director %}
+  {% endif %}
+  {% capture review_text %}{{ item.summary }} {{ item.subtitle }} {{ creator }} {{ item.genres | join: ' ' }} {{ item.content }}{% endcapture %}
+  {% unless first_search_item %},{% endunless %}
+  {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":{{ review_type | jsonify }},"lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ review_date | date: '%Y-%m-%d' | default: '' | jsonify }},"content":{{ review_text | markdownify | strip_html | normalize_whitespace | jsonify }}}
   {% assign first_search_item = false %}
 {% endfor %}
 {% for item in site.poems %}

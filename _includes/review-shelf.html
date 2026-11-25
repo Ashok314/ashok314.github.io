@@ -1,0 +1,93 @@
+{%- assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" -%}
+{%- assign ui = site.data.ui[interface_lang] | default: site.data.ui.en -%}
+{%- assign tagline_key = include.kind | append: "_tagline" -%}
+{%- assign empty_key = include.kind | append: "_empty" -%}
+{%- assign date_key = include.date_key -%}
+{%- assign dated = "" | split: "," -%}
+{%- assign undated = dated -%}
+{%- assign alphabetical = include.entries | sort_natural: "title" -%}
+{%- for entry in alphabetical -%}
+  {%- if entry[date_key] and entry[date_key] != empty -%}
+    {%- assign dated = dated | push: entry -%}
+  {%- else -%}
+    {%- assign undated = undated | push: entry -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign dated = dated | sort: date_key | reverse -%}
+{%- assign entries = dated | concat: undated %}
+
+<p><em lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="{{ tagline_key }}">{{ ui.pages[tagline_key] }}</em></p>
+{% if entries.size == 0 %}
+<p lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="{{ empty_key }}">{{ ui.pages[empty_key] }}</p>
+{% else %}
+{% if entries.size > 1 %}
+{% assign shelf_genres = "" | split: "," %}
+{% for entry in entries %}
+  {% if entry.genres.size > 0 %}
+    {% assign shelf_genres = shelf_genres | concat: entry.genres %}
+  {% endif %}
+{% endfor %}
+{% assign shelf_genres = shelf_genres | uniq | sort_natural %}
+{% if shelf_genres.size > 0 %}
+<div class="review-genre-filter" role="group" aria-label="{{ ui.reviews.genres | escape }}" data-ui-aria-section="reviews" data-ui-aria-key="genres" hidden>
+  <button type="button" data-genre="" aria-pressed="true" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="all_genres">{{ ui.reviews.all_genres }}</button>
+  {% for genre in shelf_genres %}
+  <button type="button" data-genre="{{ genre | escape }}" aria-pressed="false">{{ genre | escape }}</button>
+  {% endfor %}
+</div>
+{% endif %}
+{% endif %}
+<ul class="review-shelf review-shelf-{{ include.kind }}">
+  {% for entry in entries %}
+  <li{% if include.kind == "films" %} class="review-disc-entry"{% endif %} data-genres="{{ entry.genres | jsonify | escape }}">
+    {% if include.kind == "books" %}
+    {%- assign estimated_height = entry.height_mm | default: 220 | times: 0.8 | round | at_least: 128 | at_most: 240 -%}
+    {%- assign estimated_thickness = entry.pages | default: 240 | times: 0.055 | plus: 2 -%}
+    {%- assign estimated_width = entry.thickness_mm | default: estimated_thickness | times: 0.48 | plus: 26.4 | round | at_most: 64 -%}
+    {%- assign width = entry.spine_width | default: estimated_width | plus: 0 -%}
+    {%- assign height = entry.spine_height | default: estimated_height | plus: 0 -%}
+    {%- assign title_x = width | times: 0.6 | round: 2 -%}
+    {%- assign author_x = width | times: 0.24 | round: 2 -%}
+    {%- assign title_size = width | times: 0.5 | at_most: 17 | round: 1 -%}
+    <a class="review-book-link" href="{{ entry.url | relative_url }}" aria-label="{{ entry.title | escape }}, {{ entry.book_author | escape }}"
+       style="--spine-width: {{ width }}; --spine-height: {{ height }};{% if entry.spine_color %} --spine-color: {{ entry.spine_color | escape }};{% endif %}{% if entry.spine_ink %} --spine-ink: {{ entry.spine_ink | escape }};{% endif %}{% if entry.spine_author_ink %} --spine-author-ink: {{ entry.spine_author_ink | escape }};{% endif %}">
+      <svg viewBox="0 0 {{ width }} {{ height }}" width="{{ width }}" height="{{ height }}" aria-hidden="true">
+        <rect class="review-spine-board" width="{{ width }}" height="{{ height }}" rx="2"/>
+        <rect x="2" y="2" width="2" height="{{ height | minus: 4 }}" fill="#fff" opacity=".18"/>
+        <text class="review-spine-title" transform="translate({{ title_x }},8) rotate(90)" font-size="{{ title_size }}" font-weight="bold">{{ entry.title | escape }}</text>
+        <text class="review-spine-author" transform="translate({{ author_x }},8) rotate(90)" font-size="9">{{ entry.book_author | escape }}</text>
+      </svg>
+      {% if entry.image_url %}
+      <img class="review-book-cover-preview" src="{{ entry.image_url | escape }}" alt="" width="120" height="180" loading="lazy" decoding="async">
+      {% endif %}
+    </a>
+    {% else %}
+    <button class="review-disc-button" type="button" aria-labelledby="spin-disc-{{ forloop.index }} film-title-{{ forloop.index }}" disabled>
+      <span id="spin-disc-{{ forloop.index }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="spin_disc" hidden>{{ ui.reviews.spin_disc }}</span>
+      <span class="review-dvd" aria-hidden="true">
+        {% if entry.image_url %}
+        <img src="{{ entry.image_url | escape }}" alt="" width="120" height="180" loading="lazy" decoding="async">
+        {% else %}
+        DVD
+        {% endif %}
+      </span>
+    </button>
+    <a class="review-film-title" id="film-title-{{ forloop.index }}" href="{{ entry.url | relative_url }}">
+      <span>{{ entry.title | escape }}{% if entry.year %} <small>({{ entry.year }})</small>{% endif %}</span>
+    </a>
+    {% if entry.genres.size > 0 %}
+    <span class="review-disc-genres">{{ entry.genres | join: " · " | escape }}</span>
+    {% endif %}
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% if shelf_genres.size > 0 %}
+<script src="{{ '/assets/js/review-genres.js' | relative_url }}" defer></script>
+{% endif %}
+{% if include.kind == "films" %}
+<script src="{{ '/assets/js/review-disc.js' | relative_url }}" defer></script>
+{% else %}
+<script src="{{ '/assets/js/book-shelf.js' | relative_url }}" defer></script>
+{% endif %}
+{% endif %}

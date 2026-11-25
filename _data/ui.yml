@@ -1,4 +1,16 @@
 en:
+  reviews:
+    genres: Genres
+    all_genres: All
+    minutes: min
+    page_count_unit: pages
+    preview: Read preview
+    source: Source
+    book_notes: My notes
+    trailer: Watch trailer
+    spin_disc: Spin DVD
+    film_notes: Film review
+    pending: Review to be added.
   nav:
     books.md: Books
     films.md: Films
@@ -100,7 +112,7 @@ en:
     right: Right
   search:
     title: Search
-    label: Search pages, articles, recipes, and poems
+    label: Search the site
     placeholder: Type at least two characters
     content_type: Content type
     all: All content
@@ -117,6 +129,8 @@ en:
       page: Page
       tech: Tech
       recipe: Recipe
+      book: Book
+      film: Film
       poem: Poem
       free-writing: Free writing
   article:
@@ -139,6 +153,18 @@ en:
     backstory: Backstory
 
 ja:
+  reviews:
+    genres: ジャンル
+    all_genres: すべて
+    minutes: 分
+    page_count_unit: ページ
+    preview: 試し読み
+    source: 出典
+    book_notes: 読書メモ
+    trailer: 予告編を見る
+    spin_disc: DVDを回す
+    film_notes: 映画レビュー
+    pending: 感想は後日掲載します。
   nav:
     books.md: 本
     films.md: 映画
@@ -240,7 +266,7 @@ ja:
     right: 右
   search:
     title: 検索
-    label: ページ、技術記事、レシピ、詩を検索
+    label: サイト内を検索
     placeholder: 2文字以上入力
     content_type: 種類
     all: すべて
@@ -257,6 +283,8 @@ ja:
       page: ページ
       tech: 技術
       recipe: レシピ
+      book: 本
+      film: 映画
       poem: 詩
       free-writing: フリーライティング
   article:
@@ -279,6 +307,18 @@ ja:
     backstory: 背景
 
 ne:
+  reviews:
+    genres: विधा
+    all_genres: सबै
+    minutes: मिनेट
+    page_count_unit: पृष्ठ
+    preview: नमुना पढ्नुहोस्
+    source: स्रोत
+    book_notes: मेरा नोटहरू
+    trailer: ट्रेलर हेर्नुहोस्
+    spin_disc: DVD घुमाउनुहोस्
+    film_notes: चलचित्र समीक्षा
+    pending: समीक्षा पछि थपिनेछ।
   nav:
     books.md: पुस्तक
     films.md: चलचित्र
@@ -380,7 +420,7 @@ ne:
     right: दायाँ
   search:
     title: खोज
-    label: पृष्ठ, प्राविधिक लेख, रेसिपी र कविता खोज्नुहोस्
+    label: साइटमा खोज्नुहोस्
     placeholder: कम्तीमा दुई अक्षर लेख्नुहोस्
     content_type: सामग्रीको प्रकार
     all: सबै सामग्री
@@ -397,6 +437,8 @@ ne:
       page: पृष्ठ
       tech: प्रविधि
       recipe: रेसिपी
+      book: पुस्तक
+      film: फिल्म
       poem: कविता
       free-writing: स्वतन्त्र लेखन
   article:
@@ -419,6 +461,18 @@ ne:
     backstory: पृष्ठभूमि
 
 hi:
+  reviews:
+    genres: शैलियाँ
+    all_genres: सभी
+    minutes: मिनट
+    page_count_unit: पृष्ठ
+    preview: पूर्वावलोकन पढ़ें
+    source: स्रोत
+    book_notes: मेरे नोट्स
+    trailer: ट्रेलर देखें
+    spin_disc: DVD घुमाएँ
+    film_notes: फ़िल्म समीक्षा
+    pending: समीक्षा बाद में जोड़ी जाएगी।
   nav:
     books.md: पुस्तकें
     films.md: फ़िल्में
@@ -520,7 +574,7 @@ hi:
     right: दाएँ
   search:
     title: खोज
-    label: पृष्ठ, तकनीकी लेख, रेसिपी और कविताएँ खोजें
+    label: साइट में खोजें
     placeholder: कम से कम दो अक्षर लिखें
     content_type: सामग्री का प्रकार
     all: सभी सामग्री
@@ -537,6 +591,8 @@ hi:
       page: पृष्ठ
       tech: तकनीक
       recipe: रेसिपी
+      book: किताब
+      film: फ़िल्म
       poem: कविता
       free-writing: मुक्त लेखन
   article:
@@ -559,6 +615,18 @@ hi:
     backstory: पृष्ठभूमि
 
 kn:
+  reviews:
+    genres: ಪ್ರಕಾರಗಳು
+    all_genres: ಎಲ್ಲಾ
+    minutes: ನಿಮಿಷ
+    page_count_unit: ಪುಟಗಳು
+    preview: ಮುನ್ನೋಟ ಓದಿ
+    source: ಮೂಲ
+    book_notes: ನನ್ನ ಟಿಪ್ಪಣಿಗಳು
+    trailer: ಟ್ರೇಲರ್ ವೀಕ್ಷಿಸಿ
+    spin_disc: DVD ತಿರುಗಿಸಿ
+    film_notes: ಚಲನಚಿತ್ರ ವಿಮರ್ಶೆ
+    pending: ವಿಮರ್ಶೆಯನ್ನು ನಂತರ ಸೇರಿಸಲಾಗುತ್ತದೆ।
   nav:
     books.md: ಪುಸ್ತಕಗಳು
     films.md: ಚಲನಚಿತ್ರಗಳು
@@ -660,7 +728,7 @@ kn:
     right: ಬಲ
   search:
     title: ಹುಡುಕಾಟ
-    label: ಪುಟಗಳು, ತಾಂತ್ರಿಕ ಲೇಖನಗಳು, ಪಾಕವಿಧಾನಗಳು ಮತ್ತು ಕವಿತೆಗಳನ್ನು ಹುಡುಕಿ
+    label: ಸೈಟ್‌ನಲ್ಲಿ ಹುಡುಕಿ
     placeholder: ಕನಿಷ್ಠ ಎರಡು ಅಕ್ಷರಗಳನ್ನು ನಮೂದಿಸಿ
     content_type: ವಿಷಯದ ಪ್ರಕಾರ
     all: ಎಲ್ಲಾ ವಿಷಯ
@@ -677,6 +745,8 @@ kn:
       page: ಪುಟ
       tech: ತಂತ್ರಜ್ಞಾನ
       recipe: ಪಾಕವಿಧಾನ
+      book: ಪುಸ್ತಕ
+      film: ಚಲನಚಿತ್ರ
       poem: ಕವಿತೆ
       free-writing: ಮುಕ್ತ ಬರಹ
   article:

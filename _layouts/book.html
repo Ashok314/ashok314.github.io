@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
+{% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
+<article class="book-detail">
+  <a class="review-back" href="{{ '/books/' | relative_url }}" lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="books_title">{{ ui.pages.books_title }}</a>
+  <div class="book-spread">
+    <header class="book-leaf">
+      {% if page.image_url %}
+      <img class="book-cover" src="{{ page.image_url | escape }}" alt="" width="108" height="162">
+      {% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.subtitle %}<p><em>{{ page.subtitle | escape }}</em></p>{% endif %}
+      <p class="review-meta">
+        {{ page.book_author | escape }}
+        {% if page.pages %} &middot; {{ page.pages }} <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="page_count_unit">{{ ui.reviews.page_count_unit }}</span>{% endif %}
+        {% if page.read_on %} &middot; <time datetime="{{ page.read_on | date: '%Y-%m-%d' }}">{{ page.read_on | date: "%b %d, %Y" }}</time>{% endif %}
+      </p>
+      {% if page.genres.size > 0 %}<p class="review-meta">{{ page.genres | join: " · " | escape }}</p>{% endif %}
+      {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
+      <div class="review-links">
+        {% if page.preview_url %}<a href="{{ page.preview_url | escape }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="preview">{{ ui.reviews.preview }}</a>{% endif %}
+        {% if page.source_url %}<a href="{{ page.source_url | escape }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="source">{{ ui.reviews.source }}</a>{% endif %}
+      </div>
+    </header>
+    <section class="book-leaf book-notes">
+      <h2 lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="book_notes">{{ ui.reviews.book_notes }}</h2>
+      <div class="book-note-body">{{ content }}</div>
+    </section>
+  </div>
+</article>

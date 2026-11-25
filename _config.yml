@@ -41,6 +41,12 @@ plugins:
   - jekyll-feed
 
 collections:
+  books:
+    output: true
+    permalink: /books/:name/
+  films:
+    output: true
+    permalink: /films/:name/
   cooking:
     output: true
     permalink: /cooking/:name/
@@ -51,6 +57,16 @@ collections:
     output: false
 
 defaults:
+  - scope:
+      path: ""
+      type: books
+    values:
+      layout: book
+  - scope:
+      path: ""
+      type: films
+    values:
+      layout: film
   - scope:
       path: ""
       type: cooking

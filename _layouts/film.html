@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
+{% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
+{% assign review = content | strip %}
+<article class="film-detail">
+  <a class="review-back" href="{{ '/films/' | relative_url }}" lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="films_title">{{ ui.pages.films_title }}</a>
+  <div class="film-feature{% if page.image_url %} film-feature-poster{% endif %}">
+    {% if page.image_url %}
+    <div class="film-tv">
+      <div class="film-screen"><img src="{{ page.image_url | escape }}" alt="" width="228" height="342"></div>
+      <div class="film-tv-side" aria-hidden="true">
+        <span class="film-knob"></span><span class="film-knob"></span><span class="film-speaker"></span>
+      </div>
+    </div>
+    {% endif %}
+    <header class="film-ticket">
+      <h1>{{ page.title | escape }}</h1>
+      <p class="review-meta">
+        {{ page.year }}
+        {% if page.runtime_minutes %} &middot; <time datetime="PT{{ page.runtime_minutes }}M">{{ page.runtime_minutes }} <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="minutes">{{ ui.reviews.minutes }}</span></time>{% endif %}
+        {% if page.director %} &middot; {{ page.director | escape }}{% endif %}
+        {% if page.watched_on %} &middot; <time datetime="{{ page.watched_on | date: '%Y-%m-%d' }}">{{ page.watched_on | date: "%b %d, %Y" }}</time>{% endif %}
+      </p>
+      {% if page.genres.size > 0 %}
+      <p class="film-ticket-genres">
+        <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="genres">{{ ui.reviews.genres }}</span>
+        {{ page.genres | join: " · " | escape }}
+      </p>
+      {% endif %}
+      {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
+      <div class="review-links">
+        {% if page.trailer_url %}
+        <a id="film-trailer" href="{{ page.trailer_url | escape }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="trailer">{{ ui.reviews.trailer }}</a>
+        {% if page.image_url %}<a id="film-youtube" href="{{ page.trailer_url | escape }}" hidden>YouTube</a>{% endif %}
+        {% endif %}
+        {% if page.imdb_url %}<a href="{{ page.imdb_url | escape }}">IMDb</a>{% endif %}
+        {% if page.source_url %}<a href="{{ page.source_url | escape }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="source">{{ ui.reviews.source }}</a>{% endif %}
+      </div>
+    </header>
+  </div>
+  <div class="film-auditorium" aria-hidden="true">
+    {% for seats in (1..3) %}
+    {% assign row_size = seats | times: 2 | plus: 2 %}
+    <div class="film-seat-row">{% for seat in (1..row_size) %}<span></span>{% endfor %}</div>
+    {% endfor %}
+  </div>
+  <section class="film-notes">
+    <h2 lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="film_notes">{{ ui.reviews.film_notes }}</h2>
+    {% if review != empty %}
+    <div class="film-review-body">{{ content }}</div>
+    {% else %}
+    <p class="review-meta" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="pending">{{ ui.reviews.pending }}</p>
+    {% endif %}
+  </section>
+</article>
+{% if page.image_url and page.trailer_url %}<script src="{{ '/assets/js/film-trailer.js' | relative_url }}" defer></script>{% endif %}

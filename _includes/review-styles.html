@@ -1,0 +1,275 @@
+<style>
+  .review-shelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin: 1rem 0 1.5rem;
+    padding: 0 .5rem;
+    list-style: none;
+    border-bottom: 4px double currentColor;
+  }
+  .review-shelf a { color: inherit; }
+  .review-shelf .review-film-title {
+    color: var(--theme-link, #2a7ae2);
+    text-decoration: none;
+  }
+  .review-shelf-books {
+    --shelf-wood: #916d4c;
+    --shelf-unit: .125rem;
+    --shelf-gap: calc(3 * var(--shelf-unit));
+    --shelf-rail: calc(10 * var(--shelf-unit));
+    box-sizing: border-box;
+    align-items: flex-end;
+    gap: calc(var(--shelf-rail) + .75rem) var(--shelf-gap);
+    max-width: 40.625rem;
+    padding: 0 calc(12 * var(--shelf-unit)) var(--shelf-rail);
+    border-bottom: 0;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(var(--shelf-wood), var(--shelf-wood)) bottom / 100% var(--shelf-rail) no-repeat;
+  }
+  @media (max-width: 600px) {
+    .review-shelf-books { --shelf-unit: .09375rem; }
+  }
+  .review-shelf-books > li { position: relative; }
+  .review-shelf-books > li::after {
+    content: "";
+    position: absolute;
+    inset: 100% calc(-1 * var(--shelf-gap)) auto 0;
+    height: var(--shelf-rail);
+    background: var(--shelf-wood);
+  }
+  .review-shelf .review-book-link {
+    display: grid;
+    align-items: end;
+    justify-items: start;
+    width: max-content;
+    text-decoration: none;
+    transition: transform 180ms ease;
+  }
+  .review-book-link svg {
+    display: block;
+    grid-area: 1 / 1;
+    visibility: var(--spine-preview-visibility, visible);
+    width: calc(var(--spine-width) * var(--shelf-unit));
+    height: auto;
+    font-family: "Times New Roman", Times, serif;
+  }
+  .review-spine-board { fill: var(--spine-color, var(--theme-surface, #f4f4f4)); }
+  .review-spine-title { fill: var(--spine-ink, var(--theme-text, #191919)); }
+  .review-spine-author { fill: var(--spine-author-ink, var(--spine-ink, var(--theme-text, #191919))); }
+  .review-book-link:focus-visible { transform: translateY(-.32rem); }
+  .review-book-cover-preview {
+    display: var(--cover-preview-display, none);
+    grid-area: 1 / 1;
+    width: auto;
+    height: calc(var(--spine-height) * var(--shelf-unit));
+    max-width: calc(100vw - 5rem);
+    object-fit: contain;
+    object-position: bottom;
+    border-radius: 2px;
+  }
+  .review-book-link:has(.review-book-cover-preview):focus-visible {
+    --spine-preview-visibility: hidden;
+    --cover-preview-display: block;
+  }
+  @media (hover: hover) {
+    .review-shelf-books > li:hover .review-book-link { transform: translateY(-.32rem); }
+    .review-shelf-books > li:hover .review-book-link:has(.review-book-cover-preview) {
+      --spine-preview-visibility: hidden;
+      --cover-preview-display: block;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .review-shelf .review-book-link { transition: none; transform: none; }
+  }
+  .review-shelf-films { border-width: 1px; padding-bottom: .8rem; }
+  .review-genre-filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1rem;
+    margin-bottom: .55rem;
+  }
+  .review-genre-filter button {
+    padding: .3rem 0;
+    border: 0;
+    background: none;
+    color: var(--theme-link, #2a7ae2);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+    text-underline-offset: .25em;
+  }
+  .review-genre-filter button[aria-pressed="true"] {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .review-shelf > li[hidden] { display: none; }
+  .review-disc-entry {
+    display: grid;
+    justify-items: center;
+    gap: .4rem;
+    width: 7rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .review-disc-genres { font-size: .75rem; color: var(--theme-muted, #666); }
+  .film-ticket-genres { font-size: .9rem; }
+  .film-ticket-genres [data-ui-key="genres"] { font-weight: 600; margin-inline-end: .4em; }
+  .review-dvd img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .review-disc-button {
+    display: block;
+    box-sizing: border-box;
+    width: 6.5rem;
+    height: 6.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .review-disc-button:disabled { cursor: default; }
+  .review-dvd {
+    display: grid;
+    align-items: end;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding-bottom: .8rem;
+    overflow: hidden;
+    border: 1px solid #777;
+    border-radius: 50%;
+    mask-image: radial-gradient(circle closest-side, transparent 12%, #000 13%);
+    background: var(--theme-surface, #f5f5f5);
+    font: bold .75rem monospace;
+  }
+  .review-dvd img { position: absolute; inset: 0; }
+  .review-dvd::after {
+    content: "";
+    position: absolute;
+    inset: 39%;
+    box-sizing: border-box;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    background: conic-gradient(from 25deg, #e2e4e8, #d7a9ec, #9cbbe9, #a9e0cd, #eee5a8, #ebb3a3, #e2e4e8);
+  }
+  .review-back { display: inline-block; margin-bottom: .75rem; font-size: .9rem; }
+  .review-meta { font-size: .9rem; }
+  .review-links { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .9rem; }
+  .book-spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: .45rem .4rem .6rem;
+  }
+  .book-leaf {
+    min-width: 0;
+    padding: 1.5rem 1.4rem 1.65rem;
+    color: #282018;
+    background: linear-gradient(to left, #533b2a42, transparent 14%),
+      url("{{ '/assets/nepali-kagaj.svg' | relative_url }}") center / 100% 100%, #f5ebd1;
+    border: 1px solid #aa967a;
+    border-radius: 4% 28% 20% 2% / 2% 5% 3% 2%;
+    box-shadow: 0 2px #d0bb95, 0 4px #a58f6d, 0 6px #e1cfaa;
+    transform: rotate(1.3deg);
+    transform-origin: right bottom;
+    overflow-wrap: anywhere;
+  }
+  .book-notes {
+    border-radius: 28% 4% 2% 20% / 5% 2% 2% 3%;
+    background-image: linear-gradient(to right, #533b2a4d, transparent 15%),
+      url("{{ '/assets/nepali-kagaj.svg' | relative_url }}");
+    transform: rotate(-1.3deg);
+    transform-origin: left bottom;
+  }
+  .book-note-body {
+    font-family: "Kalam", Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+  .book-leaf h1, .film-ticket h1 { font-size: 1.8rem; line-height: 1.2; margin-bottom: .5rem; }
+  .book-notes h2 { font-size: 1.35rem; line-height: 1.3; }
+  .book-detail .book-leaf a { color: #493017; text-decoration: underline; }
+  .book-cover { display: block; width: 6.75rem; height: auto; margin-bottom: .8rem; }
+  .film-feature { display: grid; gap: 1rem; align-items: start; }
+  .film-feature-poster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .film-tv {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 1.5rem;
+    gap: .55rem;
+    width: min(100%, 21rem);
+    aspect-ratio: 4 / 3;
+    padding: .6rem;
+    background: #292929;
+    border: 1px solid #161616;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+  .film-screen {
+    position: relative;
+    overflow: hidden;
+    background: #151515;
+    border: 2px solid #a2a2a2;
+    border-radius: 6px;
+  }
+  .film-screen img, .film-screen iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+  }
+  .film-tv-side { display: flex; flex-direction: column; align-items: center; gap: .55rem; padding: .4rem 0; }
+  .film-knob {
+    display: grid;
+    place-items: center;
+    width: 1.15rem;
+    aspect-ratio: 1;
+    border: 1px solid #aaa;
+    border-radius: 50%;
+    background: #4e4e4e;
+  }
+  .film-knob::after { content: ""; width: 55%; border-top: 1px solid #ddd; transform: rotate(-45deg); }
+  .film-knob + .film-knob::after { transform: rotate(25deg); }
+  .film-speaker {
+    margin-top: auto;
+    width: 100%;
+    height: 2.5rem;
+    background: repeating-linear-gradient(to bottom, #777 0 1px, transparent 1px 5px);
+  }
+  .film-ticket {
+    padding: .95rem 1rem;
+    border: 1px solid var(--theme-border, #aaa);
+    border-right: 4px double var(--theme-border, #aaa);
+    overflow-wrap: anywhere;
+  }
+  .film-auditorium {
+    display: grid;
+    justify-items: center;
+    gap: .28rem;
+    margin: 1.4rem 0 1.2rem;
+    color: var(--theme-muted, #666);
+  }
+  .film-seat-row { display: flex; gap: .35rem; }
+  .film-seat-row span { width: .7rem; height: .47rem; border: 1px solid; border-bottom: 3px double; border-radius: 4px 4px 1px 1px; }
+  .film-notes {
+    max-width: 38rem;
+    margin-inline: auto;
+    padding-top: .85rem;
+    border-top: 3px double var(--theme-border, #aaa);
+  }
+  .film-notes h2 { font: 1.55rem/1.25 Georgia, serif; }
+  .film-review-body { font: 1.1rem/1.7 Georgia, serif; }
+  @media screen and (max-width: 580px) {
+    .book-spread, .film-feature-poster { grid-template-columns: minmax(0, 1fr); }
+    .book-leaf, .book-notes { transform: none; border-radius: 3px; padding-inline: 1rem; }
+    .book-notes { border-top: 4px double #aa967a; }
+    .film-tv { justify-self: center; }
+  }
+</style>
