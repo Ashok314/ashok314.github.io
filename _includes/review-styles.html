@@ -20,9 +20,11 @@
     --shelf-rail: calc(10 * var(--shelf-unit));
     box-sizing: border-box;
     align-items: flex-end;
-    gap: calc(var(--shelf-rail) + .75rem) var(--shelf-gap);
+    flex-wrap: nowrap;
+    gap: var(--shelf-gap);
+    overflow-x: auto;
     max-width: 40.625rem;
-    padding: 0 calc(12 * var(--shelf-unit)) var(--shelf-rail);
+    padding: .6rem calc(12 * var(--shelf-unit)) var(--shelf-rail);
     border-bottom: 0;
     border-radius: 0 0 4px 4px;
     background: linear-gradient(var(--shelf-wood), var(--shelf-wood)) bottom / 100% var(--shelf-rail) no-repeat;
@@ -30,14 +32,7 @@
   @media (max-width: 600px) {
     .review-shelf-books { --shelf-unit: .09375rem; }
   }
-  .review-shelf-books > li { position: relative; }
-  .review-shelf-books > li::after {
-    content: "";
-    position: absolute;
-    inset: 100% calc(-1 * var(--shelf-gap)) auto 0;
-    height: var(--shelf-rail);
-    background: var(--shelf-wood);
-  }
+  .review-shelf-books > li { flex: none; }
   .review-shelf .review-book-link {
     display: grid;
     align-items: end;
@@ -83,6 +78,15 @@
     .review-shelf .review-book-link { transition: none; transform: none; }
   }
   .review-shelf-films { border-width: 1px; padding-bottom: .8rem; }
+  .review-filters .review-genre-filter:not([hidden]) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: .15rem;
+  }
+  .review-filters .review-genre-filter button {
+    flex: none;
+    white-space: nowrap;
+  }
   .film-tabs:not([hidden]) {
     display: flex;
     gap: .8rem;
