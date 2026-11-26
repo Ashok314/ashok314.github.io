@@ -65,6 +65,7 @@ title: "Post Title"
 tagline: One-line description.
 date: YYYY-MM-DD
 type: article        # article | tutorial | blog | note
+field: AI            # optional subject for the field filter, e.g. Agriculture
 tags: ["tag1", "tag2"]
 version: "1.0"
 ```yaml
@@ -82,6 +83,11 @@ prompt: |            # multiline prompt (if generated: true)
 | `false` | — | *(no flag)* — fully human written |
 | `true` | `false` | 🤖 AI-generated content |
 | `true` | `true` | 🤖 AI-generated · includes a note from the author |
+
+For a partly assisted article, set `ai_assisted: true` and label each assisted
+passage in the Markdown. Wrap an authored or assisted note in an
+`<aside class="article-author-note" markdown="1">` or
+`<aside class="article-ai-passage" markdown="1">` when it needs to stand apart.
 changelog:
   - date: YYYY-MM-DD
     note: Initial publish
@@ -108,12 +114,27 @@ title: Recipe Title
 tagline: One-line description.
 date: YYYY-MM-DD
 tags: [tag1, tag2]
+cuisine: "Asian-inspired"
 image: /assets/cooking/recipe-slug.jpg
+image_alt: "Photo description"
+video_url: "https://www.youtube.com/watch?v=..."
+prep_minutes: 10
+cook_minutes: 35
+heat: "Low heat, then a gentle simmer"
+pan: "Frying pan with a lid"
 ---
 ```
 
 3. Drop image in `assets/cooking/recipe-slug.jpg`
 4. Preview locally, then push
+
+Media, times, and stovetop details are optional. Add `{#recipe-method}` to
+the method heading directly before its numbered list to enable step markers.
+An optional Markdown `story: |` block appears at the top of the recipe slip
+beside any photo or video link.
+For side-by-side ingredients and method on desktop, wrap those sections in
+`<section class="recipe-ingredients" markdown="1">` and
+`<section class="recipe-method" markdown="1">`, respectively.
 
 ---
 
@@ -129,7 +150,11 @@ becomes the page slug. The Markdown body is your review.
   Use quoted hex values for `spine_color` and `spine_ink` (background and
   text). An optional `spine_author_ink` overrides the author text color.
 - Films require `title` and `year`. Optional fields include `director`,
-  `runtime_minutes`, `watched_on`, `imdb_url`, and `trailer_url`.
+  `runtime_minutes`, `watched_on`, `imdb_url`, `trailer_url`, and `watch_url`
+  for an official full-film link.
+  Set `original_language` to the work's primary spoken language for its tag and filter.
+  For a TV series, set `format: series` to list it on the separate Series shelf.
+  Use `episodes` and `network` for its TV metadata.
 - Both accept `genres` (a list of existing genre labels), `summary`,
   `image_url` (a direct public HTTPS image URL), and `source_url`.
   Write optional dates as quoted `"YYYY-MM-DD"` strings.
@@ -137,6 +162,8 @@ becomes the page slug. The Markdown body is your review.
 See `_books/team-geek.md` and `_films/interstellar.md` for examples. Entries
 appear on the shelves automatically. YouTube trailer links open in the TV
 when its screen is large enough for the player.
+Prefer trailer uploads from the production company or original distributor
+when available.
 
 Bookshelf TODO: When the collection grows, arrange the books in multiple
 compartments like a physical bookcase. Each compartment should hold several

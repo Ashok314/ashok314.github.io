@@ -3,20 +3,50 @@ layout: default
 ---
 {% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
 {% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
-<article class="recipe">
+{% assign image_file = site.static_files | where: "path", page.image | first %}
+{% assign has_media = false %}
+{% if image_file or page.image contains "://" or page.video_url %}{% assign has_media = true %}{% endif %}
+<article class="recipe recipe-detail">
+  {% include section-back.html url="/cooking/" title_key="cooking_title" %}
+  <div class="recipe-sheet">
   <header>
-    <h1>{{ page.title }}</h1>
-    <p class="recipe-meta">
-      <time>{{ page.date | date: "%B %d, %Y" }}</time>
-      {%- if page.updated %} · <span><span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="updated">{{ ui.article.updated }}</span>: {{ page.updated }}</span>{% endif %}
-      {%- if page.tags.size > 0 %}
-       · {% for tag in page.tags %}<span class="tag">#{{ tag }}</span> {% endfor %}
-      {%- endif %}
+    <h1>{{ page.title | escape }}</h1>
+    <p class="recipe-meta editorial-meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      {% if page.updated %} &middot; <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="updated">{{ ui.article.updated }}</span> {{ page.updated }}{% endif %}
+      {% if page.cuisine %} &middot; {{ page.cuisine | escape }}{% endif %}
+      {% if page.tags.size > 0 %} &middot; {{ page.tags | join: " · " | escape }}{% endif %}
     </p>
-    {%- if page.tagline %}<p><em>{{ page.tagline }}</em></p>{% endif %}
+    {% if page.tagline %}<p><em>{{ page.tagline }}</em></p>{% endif %}
   </header>
-
-  <hr>
-
-  {{ content }}
+  {% if page.story or has_media %}
+  <div class="recipe-lead{% if page.story and has_media %} recipe-lead-with-media{% endif %}">
+    {% if page.story %}<div class="recipe-story">{{ page.story | markdownify }}</div>{% endif %}
+  {% if has_media %}
+  <figure class="recipe-media">
+    {% if image_file or page.image contains "://" %}
+    <img src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | default: page.title | escape }}" decoding="async">
+    {% endif %}
+    {% if page.video_url %}
+    <figcaption><a href="{{ page.video_url | escape }}" lang="{{ interface_lang }}" data-ui-section="editorial" data-ui-key="watch_video">{{ ui.editorial.watch_video }}</a></figcaption>
+    {% endif %}
+  </figure>
+  {% endif %}
+  </div>
+  {% endif %}
+  {% if page.prep_minutes or page.cook_minutes or page.heat or page.pan %}
+  <dl class="recipe-facts">
+    {% if page.prep_minutes %}
+    <div><dt lang="{{ interface_lang }}" data-ui-section="editorial" data-ui-key="prep_time">{{ ui.editorial.prep_time }}</dt><dd>{{ page.prep_minutes }} <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="minutes">{{ ui.reviews.minutes }}</span></dd></div>
+    {% endif %}
+    {% if page.cook_minutes %}
+    <div><dt lang="{{ interface_lang }}" data-ui-section="editorial" data-ui-key="cook_time">{{ ui.editorial.cook_time }}</dt><dd>{{ page.cook_minutes }} <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="minutes">{{ ui.reviews.minutes }}</span></dd></div>
+    {% endif %}
+    {% if page.heat %}<div><dt lang="{{ interface_lang }}" data-ui-section="editorial" data-ui-key="heat">{{ ui.editorial.heat }}</dt><dd>{{ page.heat | escape }}</dd></div>{% endif %}
+    {% if page.pan %}<div><dt lang="{{ interface_lang }}" data-ui-section="editorial" data-ui-key="pan">{{ ui.editorial.pan }}</dt><dd>{{ page.pan | escape }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+  <div class="recipe-body">{{ content }}</div>
+  </div>
 </article>
+<script src="{{ '/assets/js/recipe-steps.js' | relative_url }}" defer></script>

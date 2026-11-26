@@ -190,132 +190,8 @@
       .header-search { width: min(145px, 46%); }
     }
   </style>
-  {%- if page.collection == 'tech' or page.url == '/tech/' -%}
-  <style>
-    .tech-article,
-    .home {
-      max-width: 760px;
-      margin-right: auto;
-      margin-left: auto;
-    }
-
-    .tech-article {
-      color: #242424;
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    .tech-article > header {
-      margin-bottom: 2rem;
-      padding: 1.4rem 0 1.2rem;
-      border-top: 4px double #2d2d2d;
-      border-bottom: 1px solid #2d2d2d;
-      text-align: center;
-    }
-
-    .tech-article > header h1,
-    .home .page-heading {
-      margin-bottom: 0.55rem;
-      color: #171717;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.08;
-    }
-
-    .tech-article > header h1 {
-      font-size: 2.65rem;
-    }
-
-    .article-meta {
-      margin: 0.8rem 0 0;
-      color: #666;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.055em;
-      text-align: left;
-      text-transform: uppercase;
-    }
-
-    .article-reading {
-      float: right;
-    }
-
-    .article-tagline {
-      margin: 0.85rem auto 0;
-      max-width: 620px;
-      color: #4a4a4a;
-      font-size: 1.1rem;
-      line-height: 1.5;
-    }
-
-    .article-body {
-      font-size: 1.06rem;
-      line-height: 1.78;
-    }
-
-    .article-body > p:first-child::first-letter {
-      float: left;
-      margin: 0.08em 0.09em 0 0;
-      color: #171717;
-      font-size: 3.6em;
-      font-weight: 700;
-      line-height: 0.82;
-    }
-
-    .tech-article h1,
-    .tech-article h2,
-    .tech-article h3 {
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    .article-body h1,
-    .article-body h2 {
-      padding-bottom: 0.28rem;
-      border-bottom: 1px solid #b9b9b9;
-      line-height: 1.2;
-    }
-
-    .tech-article blockquote {
-      color: #4d4d4d;
-      border-left-color: #777;
-      font-style: italic;
-    }
-
-    .home .page-heading {
-      margin: 0;
-      padding: 1rem 0;
-      border-top: 4px double #2d2d2d;
-      border-bottom: 4px double #2d2d2d;
-      font-size: 2.8rem;
-      text-align: center;
-    }
-
-    .home > p,
-    .home > hr {
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    .home > hr {
-      border-top: 1px solid #777;
-    }
-
-    @media screen and (max-width: 600px) {
-      .tech-article > header h1,
-      .home .page-heading {
-        font-size: 2rem;
-      }
-
-      .article-reading {
-        display: block;
-        float: none;
-        margin-top: 0.35rem;
-      }
-
-      .article-body {
-        font-size: 1rem;
-      }
-    }
-  </style>
+  {%- if page.collection == 'tech' or page.collection == 'cooking' or page.url == '/tech/' or page.url == '/cooking/' or page.url == '/tools/' -%}
+    {%- include editorial-styles.html -%}
   {%- endif -%}
   {%- if page.url == '/search/' -%}
   <style>
@@ -913,53 +789,32 @@
       background-color: var(--theme-code);
     }
 
-    html[data-theme="dark"] .tech-article,
-    html[data-theme="grey"] .tech-article,
-    html[data-theme="neo"] .tech-article,
-    html[data-theme="matrix"] .tech-article,
-    html[data-theme="contrast"] .tech-article {
-      color: var(--theme-text);
+    .section-back {
+      display: inline-flex;
+      gap: .35rem;
+      margin-bottom: .65rem;
+      font: .86rem/1.5 system-ui, sans-serif;
     }
 
-    html[data-theme="dark"] .tech-article > header,
-    html[data-theme="dark"] .home .page-heading,
-    html[data-theme="grey"] .tech-article > header,
-    html[data-theme="grey"] .home .page-heading,
-    html[data-theme="neo"] .tech-article > header,
-    html[data-theme="neo"] .home .page-heading,
-    html[data-theme="matrix"] .tech-article > header,
-    html[data-theme="matrix"] .home .page-heading,
-    html[data-theme="contrast"] .tech-article > header,
-    html[data-theme="contrast"] .home .page-heading,
-    html[data-theme="dark"] .article-body h1,
-    html[data-theme="dark"] .article-body h2,
-    html[data-theme="grey"] .article-body h1,
-    html[data-theme="grey"] .article-body h2,
-    html[data-theme="neo"] .article-body h1,
-    html[data-theme="neo"] .article-body h2,
-    html[data-theme="matrix"] .article-body h1,
-    html[data-theme="matrix"] .article-body h2,
-    html[data-theme="contrast"] .article-body h1,
-    html[data-theme="contrast"] .article-body h2 {
-      border-color: var(--theme-border);
+    .review-genre-filter:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .2rem 1rem;
+      margin-bottom: .55rem;
     }
-
-    html[data-theme="dark"] .tech-article > header h1,
-    html[data-theme="dark"] .home .page-heading,
-    html[data-theme="dark"] .article-body > p:first-child::first-letter,
-    html[data-theme="grey"] .tech-article > header h1,
-    html[data-theme="grey"] .home .page-heading,
-    html[data-theme="grey"] .article-body > p:first-child::first-letter,
-    html[data-theme="neo"] .tech-article > header h1,
-    html[data-theme="neo"] .home .page-heading,
-    html[data-theme="neo"] .article-body > p:first-child::first-letter,
-    html[data-theme="matrix"] .tech-article > header h1,
-    html[data-theme="matrix"] .home .page-heading,
-    html[data-theme="matrix"] .article-body > p:first-child::first-letter,
-    html[data-theme="contrast"] .tech-article > header h1,
-    html[data-theme="contrast"] .home .page-heading,
-    html[data-theme="contrast"] .article-body > p:first-child::first-letter {
-      color: var(--theme-text);
+    .review-genre-filter button {
+      padding: .3rem 0;
+      border: 0;
+      background: none;
+      color: var(--theme-link, #2a7ae2);
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+      text-underline-offset: .25em;
+    }
+    .review-genre-filter button[aria-pressed="true"] {
+      color: inherit;
+      text-decoration: underline;
     }
 
     html[data-theme="neo"] .site-title,

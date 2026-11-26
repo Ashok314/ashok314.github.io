@@ -1,15 +1,39 @@
 en:
+  editorial:
+    fields: Fields
+    cuisines: Cuisines
+    view_project: View project
+    open_tool: Open tool
+    published: Published
+    ai_assisted: Contains AI-assisted passages
+    prep_time: Prep time
+    cook_time: Cook time
+    heat: Heat
+    pan: Pan
+    watch_video: Watch recipe video
+    browser_extensions: Browser extensions
+    browser_projects: Browser projects
+    creative_tool: Creative tool
+    game: Game
+    kotoba_description: Save words and phrases from web pages, review them later, and export them as CSV.
   reviews:
     genres: Genres
     all_genres: All
+    language: Main original language
+    all_languages: All languages
+    no_matches: No matches.
     minutes: min
     page_count_unit: pages
     preview: Read preview
     source: Source
     book_notes: My notes
     trailer: Watch trailer
+    watch_film: Watch film
     spin_disc: Spin DVD
     film_notes: Film review
+    series: Series
+    series_notes: Series review
+    episodes: episodes
     pending: Review to be added.
   nav:
     books.md: Books
@@ -153,17 +177,41 @@ en:
     backstory: Backstory
 
 ja:
+  editorial:
+    fields: 分野
+    cuisines: 料理の系統
+    view_project: プロジェクトを見る
+    open_tool: ツールを開く
+    published: 公開
+    ai_assisted: AIが補助した箇所があります
+    prep_time: 準備時間
+    cook_time: 調理時間
+    heat: 火加減
+    pan: 調理器具
+    watch_video: レシピ動画を見る
+    browser_extensions: ブラウザー拡張機能
+    browser_projects: ブラウザープロジェクト
+    creative_tool: 制作ツール
+    game: ゲーム
+    kotoba_description: ウェブページの単語やフレーズを保存し、後で復習したりCSVで書き出したりできます。
   reviews:
     genres: ジャンル
     all_genres: すべて
+    language: 主な使用言語
+    all_languages: すべての言語
+    no_matches: 該当する作品がありません。
     minutes: 分
     page_count_unit: ページ
     preview: 試し読み
     source: 出典
     book_notes: 読書メモ
     trailer: 予告編を見る
+    watch_film: 本編を見る
     spin_disc: DVDを回す
     film_notes: 映画レビュー
+    series: シリーズ
+    series_notes: シリーズレビュー
+    episodes: 話
     pending: 感想は後日掲載します。
   nav:
     books.md: 本
@@ -307,17 +355,41 @@ ja:
     backstory: 背景
 
 ne:
+  editorial:
+    fields: क्षेत्रहरू
+    cuisines: पाकशैलीहरू
+    view_project: परियोजना हेर्नुहोस्
+    open_tool: उपकरण खोल्नुहोस्
+    published: प्रकाशित
+    ai_assisted: एआईको सहयोगमा लेखिएका खण्डहरू छन्
+    prep_time: तयारी समय
+    cook_time: पकाउने समय
+    heat: ताप
+    pan: भाँडो
+    watch_video: रेसिपीको भिडियो हेर्नुहोस्
+    browser_extensions: ब्राउजर विस्तारहरू
+    browser_projects: ब्राउजर परियोजनाहरू
+    creative_tool: सिर्जनात्मक उपकरण
+    game: खेल
+    kotoba_description: वेबपेजका शब्द र वाक्यांश सुरक्षित गर्नुहोस्, पछि दोहोर्‍याउनुहोस् र CSV मा निर्यात गर्नुहोस्।
   reviews:
     genres: विधा
     all_genres: सबै
+    language: मूल भाषा
+    all_languages: सबै भाषा
+    no_matches: मिल्ने कुनै शीर्षक छैन।
     minutes: मिनेट
     page_count_unit: पृष्ठ
     preview: नमुना पढ्नुहोस्
     source: स्रोत
     book_notes: मेरा नोटहरू
     trailer: ट्रेलर हेर्नुहोस्
+    watch_film: पूरा फिल्म हेर्नुहोस्
     spin_disc: DVD घुमाउनुहोस्
     film_notes: चलचित्र समीक्षा
+    series: शृङ्खला
+    series_notes: शृङ्खला समीक्षा
+    episodes: भाग
     pending: समीक्षा पछि थपिनेछ।
   nav:
     books.md: पुस्तक
@@ -461,17 +533,41 @@ ne:
     backstory: पृष्ठभूमि
 
 hi:
+  editorial:
+    fields: क्षेत्र
+    cuisines: पाक शैलियाँ
+    view_project: प्रोजेक्ट देखें
+    open_tool: टूल खोलें
+    published: प्रकाशित
+    ai_assisted: कुछ अंश एआई की सहायता से लिखे गए हैं
+    prep_time: तैयारी का समय
+    cook_time: पकाने का समय
+    heat: आँच
+    pan: बर्तन
+    watch_video: रेसिपी का वीडियो देखें
+    browser_extensions: ब्राउज़र एक्सटेंशन
+    browser_projects: ब्राउज़र प्रोजेक्ट
+    creative_tool: रचनात्मक टूल
+    game: खेल
+    kotoba_description: वेब पेजों से शब्द और वाक्यांश सहेजें, बाद में दोहराएँ और CSV में निर्यात करें।
   reviews:
     genres: शैलियाँ
     all_genres: सभी
+    language: मूल भाषा
+    all_languages: सभी भाषाएँ
+    no_matches: कोई शीर्षक नहीं मिला।
     minutes: मिनट
     page_count_unit: पृष्ठ
     preview: पूर्वावलोकन पढ़ें
     source: स्रोत
     book_notes: मेरे नोट्स
     trailer: ट्रेलर देखें
+    watch_film: पूरी फ़िल्म देखें
     spin_disc: DVD घुमाएँ
     film_notes: फ़िल्म समीक्षा
+    series: सीरीज़
+    series_notes: सीरीज़ समीक्षा
+    episodes: एपिसोड
     pending: समीक्षा बाद में जोड़ी जाएगी।
   nav:
     books.md: पुस्तकें
@@ -615,17 +711,41 @@ hi:
     backstory: पृष्ठभूमि
 
 kn:
+  editorial:
+    fields: ಕ್ಷೇತ್ರಗಳು
+    cuisines: ಪಾಕಶೈಲಿಗಳು
+    view_project: ಯೋಜನೆ ವೀಕ್ಷಿಸಿ
+    open_tool: ಸಾಧನ ತೆರೆಯಿರಿ
+    published: ಪ್ರಕಟಿತ
+    ai_assisted: AI ನೆರವಿನಿಂದ ಬರೆದ ಭಾಗಗಳಿವೆ
+    prep_time: ಸಿದ್ಧತಾ ಸಮಯ
+    cook_time: ಅಡುಗೆ ಸಮಯ
+    heat: ಉರಿ
+    pan: ಪಾತ್ರೆ
+    watch_video: ಪಾಕವಿಧಾನದ ವೀಡಿಯೊ ವೀಕ್ಷಿಸಿ
+    browser_extensions: ಬ್ರೌಸರ್ ವಿಸ್ತರಣೆಗಳು
+    browser_projects: ಬ್ರೌಸರ್ ಯೋಜನೆಗಳು
+    creative_tool: ಸೃಜನಾತ್ಮಕ ಸಾಧನ
+    game: ಆಟ
+    kotoba_description: ವೆಬ್ ಪುಟಗಳಿಂದ ಪದಗಳು ಮತ್ತು ಪದಗುಚ್ಛಗಳನ್ನು ಉಳಿಸಿ, ನಂತರ ಅವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು CSV ಆಗಿ ರಫ್ತು ಮಾಡಿ.
   reviews:
     genres: ಪ್ರಕಾರಗಳು
     all_genres: ಎಲ್ಲಾ
+    language: ಮೂಲ ಭಾಷೆ
+    all_languages: ಎಲ್ಲಾ ಭಾಷೆಗಳು
+    no_matches: ಹೊಂದುವ ಶೀರ್ಷಿಕೆಗಳಿಲ್ಲ.
     minutes: ನಿಮಿಷ
     page_count_unit: ಪುಟಗಳು
     preview: ಮುನ್ನೋಟ ಓದಿ
     source: ಮೂಲ
     book_notes: ನನ್ನ ಟಿಪ್ಪಣಿಗಳು
     trailer: ಟ್ರೇಲರ್ ವೀಕ್ಷಿಸಿ
+    watch_film: ಪೂರ್ಣ ಚಲನಚಿತ್ರ ವೀಕ್ಷಿಸಿ
     spin_disc: DVD ತಿರುಗಿಸಿ
     film_notes: ಚಲನಚಿತ್ರ ವಿಮರ್ಶೆ
+    series: ಸರಣಿಗಳು
+    series_notes: ಸರಣಿ ವಿಮರ್ಶೆ
+    episodes: ಕಂತುಗಳು
     pending: ವಿಮರ್ಶೆಯನ್ನು ನಂತರ ಸೇರಿಸಲಾಗುತ್ತದೆ।
   nav:
     books.md: ಪುಸ್ತಕಗಳು

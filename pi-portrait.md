@@ -8,6 +8,8 @@ ui_page: pi_portrait
 {% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
 {% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
 
+{% include section-back.html url="/tools/" title_key="tools_title" %}
+
 <p lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="pi_portrait_tagline">{{ ui.pages.pi_portrait_tagline }}</p>
 
 <div id="pi-portrait-tool" class="pi-tool" data-digits-url="{{ '/assets/pi-digits.txt' | relative_url }}" data-sample-url="{{ '/assets/avatar-original.jpg' | relative_url }}">

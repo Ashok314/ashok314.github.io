@@ -59,7 +59,7 @@ lang: ja
 {% endfor %}
 {% for item in site.cooking %}
   {% unless first_search_item %},{% endunless %}
-  {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":"recipe","lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ item.date | date: '%Y-%m-%d' | jsonify }},"content":{{ item.tagline | append: ' ' | append: item.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+  {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":"recipe","lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ item.date | date: '%Y-%m-%d' | jsonify }},"content":{{ item.tagline | append: ' ' | append: item.cuisine | append: ' ' | append: item.story | append: ' ' | append: item.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
   {% assign first_search_item = false %}
 {% endfor %}
 {% assign reviews = site.books | concat: site.films %}

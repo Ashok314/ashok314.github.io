@@ -4,8 +4,14 @@ layout: default
 {% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
 {% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
 {% assign review = content | strip %}
+{% assign back_url = '/films/' | relative_url %}
+{% assign notes_key = 'film_notes' %}
+{% if page.format == 'series' %}
+  {% assign back_url = back_url | append: '#series' %}
+  {% assign notes_key = 'series_notes' %}
+{% endif %}
 <article class="film-detail">
-  <a class="review-back" href="{{ '/films/' | relative_url }}" lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="films_title">{{ ui.pages.films_title }}</a>
+  <a class="review-back" href="{{ back_url }}" lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="films_title">{{ ui.pages.films_title }}</a>
   <div class="film-feature{% if page.image_url %} film-feature-poster{% endif %}">
     {% if page.image_url %}
     <div class="film-tv">
@@ -19,14 +25,22 @@ layout: default
       <h1>{{ page.title | escape }}</h1>
       <p class="review-meta">
         {{ page.year }}
+        {% if page.episodes %} &middot; {{ page.episodes }} <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="episodes">{{ ui.reviews.episodes }}</span>{% endif %}
         {% if page.runtime_minutes %} &middot; <time datetime="PT{{ page.runtime_minutes }}M">{{ page.runtime_minutes }} <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="minutes">{{ ui.reviews.minutes }}</span></time>{% endif %}
+        {% if page.network %} &middot; {{ page.network | escape }}{% endif %}
         {% if page.director %} &middot; {{ page.director | escape }}{% endif %}
         {% if page.watched_on %} &middot; <time datetime="{{ page.watched_on | date: '%Y-%m-%d' }}">{{ page.watched_on | date: "%b %d, %Y" }}</time>{% endif %}
       </p>
       {% if page.genres.size > 0 %}
       <p class="film-ticket-genres">
         <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="genres">{{ ui.reviews.genres }}</span>
-        {{ page.genres | join: " · " | escape }}
+        <span lang="en">{{ page.genres | join: " · " | escape }}</span>
+      </p>
+      {% endif %}
+      {% if page.original_language %}
+      <p class="film-ticket-genres">
+        <span lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="language">{{ ui.reviews.language }}</span>
+        <span lang="en">{{ page.original_language | escape }}</span>
       </p>
       {% endif %}
       {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
@@ -35,6 +49,7 @@ layout: default
         <a id="film-trailer" href="{{ page.trailer_url | escape }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="trailer">{{ ui.reviews.trailer }}</a>
         {% if page.image_url %}<a id="film-youtube" href="{{ page.trailer_url | escape }}" hidden>YouTube</a>{% endif %}
         {% endif %}
+        {% if page.watch_url %}<a href="{{ page.watch_url | escape }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="watch_film">{{ ui.reviews.watch_film }}</a>{% endif %}
         {% if page.imdb_url %}<a href="{{ page.imdb_url | escape }}">IMDb</a>{% endif %}
         {% if page.source_url %}<a href="{{ page.source_url | escape }}" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="source">{{ ui.reviews.source }}</a>{% endif %}
       </div>
@@ -47,7 +62,7 @@ layout: default
     {% endfor %}
   </div>
   <section class="film-notes">
-    <h2 lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="film_notes">{{ ui.reviews.film_notes }}</h2>
+    <h2 lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="{{ notes_key }}">{{ ui.reviews[notes_key] }}</h2>
     {% if review != empty %}
     <div class="film-review-body">{{ content }}</div>
     {% else %}

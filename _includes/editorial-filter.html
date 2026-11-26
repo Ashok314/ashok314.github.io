@@ -1,0 +1,8 @@
+{% if include.groups.size > 0 %}
+<div class="review-genre-filter" role="group" aria-label="{{ ui.editorial[include.label] | escape }}" data-ui-aria-section="editorial" data-ui-aria-key="{{ include.label }}" hidden>
+  <button type="button" data-genre="" aria-pressed="true" lang="{{ interface_lang }}" data-ui-section="reviews" data-ui-key="all_genres">{{ ui.reviews.all_genres }}</button>
+  {% for group in include.groups %}
+  <button type="button" data-genre="{{ group | escape }}" aria-pressed="false">{{ group | escape }}</button>
+  {% endfor %}
+</div>
+{% endif %}

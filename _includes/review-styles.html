@@ -83,26 +83,27 @@
     .review-shelf .review-book-link { transition: none; transform: none; }
   }
   .review-shelf-films { border-width: 1px; padding-bottom: .8rem; }
-  .review-genre-filter:not([hidden]) {
+  .film-tabs:not([hidden]) {
     display: flex;
-    flex-wrap: wrap;
-    gap: .2rem 1rem;
-    margin-bottom: .55rem;
+    gap: .8rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--theme-border, #ccc);
   }
-  .review-genre-filter button {
-    padding: .3rem 0;
+  .film-tabs button {
+    padding: .5rem .65rem;
     border: 0;
-    background: none;
-    color: var(--theme-link, #2a7ae2);
-    font: inherit;
-    font-size: .85rem;
-    cursor: pointer;
-    text-underline-offset: .25em;
-  }
-  .review-genre-filter button[aria-pressed="true"] {
+    border-bottom: 2px solid transparent;
+    background: transparent;
     color: inherit;
-    text-decoration: underline;
+    font: inherit;
+    cursor: pointer;
   }
+  .film-tabs button[aria-selected="true"] {
+    border-bottom-color: currentColor;
+    font-weight: 600;
+  }
+  .film-tab-panel { scroll-margin-top: 4rem; }
+  .film-tab-panel[role="tabpanel"] .film-series-heading { display: none; }
   .review-shelf > li[hidden] { display: none; }
   .review-disc-entry {
     display: grid;
@@ -114,7 +115,7 @@
   }
   .review-disc-genres { font-size: .75rem; color: var(--theme-muted, #666); }
   .film-ticket-genres { font-size: .9rem; }
-  .film-ticket-genres [data-ui-key="genres"] { font-weight: 600; margin-inline-end: .4em; }
+  .film-ticket-genres [data-ui-key] { font-weight: 600; margin-inline-end: .4em; }
   .review-dvd img {
     display: block;
     width: 100%;

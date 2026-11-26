@@ -8,6 +8,8 @@ ui_page: pi_snake
 {% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
 {% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
 
+{% include section-back.html url="/tools/" title_key="tools_title" %}
+
 <p lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="pi_snake_tagline">{{ ui.pages.pi_snake_tagline }}</p>
 
 <div id="pi_snake" class="pi_snake" data-digits-url="{{ '/assets/pi-digits.txt' | relative_url }}">

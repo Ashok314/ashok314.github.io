@@ -5,7 +5,7 @@ layout: default
 {% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
 {% if page.ui_page %}{% assign page_title_key = page.ui_page | append: "_title" %}{% endif %}
 
-<div class="home">
+<div class="home{% if page.ui_page == 'tech' or page.ui_page == 'cooking' or page.ui_page == 'tools' %} editorial-home editorial-home-{{ page.ui_page }}{% endif %}">
   {%- if page.title -%}
     <h1 class="page-heading"{% if page.ui_page %} lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="{{ page_title_key }}" data-ui-document-title{% endif %}>{{ ui.pages[page_title_key] | default: page.title }}</h1>
   {%- endif -%}

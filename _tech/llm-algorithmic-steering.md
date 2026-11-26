@@ -4,6 +4,7 @@ title: "The Algorithm Problem in AI Chat"
 tagline: When AI systems optimize for engagement, who controls the conversation?
 date: 2026-05-19
 type: article
+field: AI
 tags: ["AI", "LLM", "alignment", "opinion", "algorithm"]
 generated: true
 author_note: true
@@ -319,6 +320,8 @@ That is a serious modern AI question now.
 
 ---
 
+<aside class="article-author-note" markdown="1">
+
 # A note from me — Ashok
 
 I asked one question.
@@ -345,6 +348,8 @@ The question critiques the algorithm. The answer *is* the algorithm. And now thi
 I found that worth pointing out.
 
 *— Ashok, May 2026*
+
+</aside>
 
 ---
 

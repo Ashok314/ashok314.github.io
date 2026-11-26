@@ -3,81 +3,91 @@ layout: default
 ---
 {% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
 {% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
+{% assign words = content | number_of_words %}
+{% assign minutes = words | divided_by: 200 | plus: 1 %}
 <article class="tech-article">
+  {% include section-back.html url="/tech/" title_key="tech_title" %}
   <header>
-    <h1>{{ page.title }}</h1>
-
+    <h1>{{ page.title | escape }}</h1>
     <p class="article-meta">
-      <time>{{ page.date | date: "%B %d, %Y" }}</time>
-      {%- if page.updated %} · <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="updated">{{ ui.article.updated }}</span>: {{ page.updated }}{% endif %}
-      {%- if page.version %} · v{{ page.version }}{% endif %}
-      {%- if page.type %} · {{ page.type }}{% endif %}
-      {%- if page.tags.size > 0 %} · {% for tag in page.tags %}{{ tag }}; {% endfor %}{% endif %}
-      &nbsp;&nbsp;
-      {% assign words = content | number_of_words %}
-      {% assign minutes = words | divided_by: 200 | plus: 1 %}
-      <span class="article-reading">&#128338; {{ minutes }} <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="min_read">{{ ui.article.min_read }}</span> · {{ words }} <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="words">{{ ui.article.words }}</span></span>
+      <span lang="{{ interface_lang }}" data-ui-section="editorial" data-ui-key="published">{{ ui.editorial.published }}</span>
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      {% if page.updated %} &middot; <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="updated">{{ ui.article.updated }}</span> {{ page.updated }}{% endif %}
+      {% if page.version %} &middot; v{{ page.version }}{% endif %}
+      {% if page.field %} &middot; {{ page.field | escape }}{% endif %}
+      {% if page.type %} &middot; {{ page.type | escape }}{% endif %}
+      &middot; {{ minutes }} <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="min_read">{{ ui.article.min_read }}</span>
+      &middot; {{ words }} <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="words">{{ ui.article.words }}</span>
     </p>
-
-    {%- if page.tagline %}<p class="article-tagline"><em>{{ page.tagline }}</em></p>{% endif %}
+    {% if page.tags.size > 0 %}<p class="article-meta">{{ page.tags | join: " · " | escape }}</p>{% endif %}
+    {% if page.tagline %}<p class="article-tagline"><em>{{ page.tagline }}</em></p>{% endif %}
   </header>
 
-  {%- if page.generated %}
-  <blockquote>
-    {%- if page.author_note %}
-    &#129302; <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="ai_author_note">{{ ui.article.ai_author_note }}</span>
-    {%- else %}
-    &#129302; <span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="ai_generated">{{ ui.article.ai_generated }}</span>
-    {%- endif %}
-    {%- if page.source_url and page.source_url != "" %}
-    <br>&nbsp;&nbsp;&nbsp;&nbsp;<span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="original_conversation">{{ ui.article.original_conversation }}</span> <a lang="{{ interface_lang }}" href="{{ page.source_url }}" target="_blank" rel="noopener"><span data-ui-section="article" data-ui-key="link">{{ ui.article.link }}</span> →</a>
-    {%- endif %}
-    {%- if page.prompt %}
-    <br>
-    <details style="margin-top: 0.5em; margin-left: 1em;">
+  {% if page.generated or page.ai_assisted %}
+  <aside class="article-disclosure">
+    {% if page.generated %}
+      {% assign ai_key = "ai_generated" %}
+      {% if page.author_note %}{% assign ai_key = "ai_author_note" %}{% endif %}
+      <strong lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="{{ ai_key }}">{{ ui.article[ai_key] }}</strong>
+    {% else %}
+      <strong lang="{{ interface_lang }}" data-ui-section="editorial" data-ui-key="ai_assisted">{{ ui.editorial.ai_assisted }}</strong>
+    {% endif %}
+    {% if page.source_url and page.source_url != "" %}
+    <p><a href="{{ page.source_url | escape }}" lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="original_conversation">{{ ui.article.original_conversation }}</a></p>
+    {% endif %}
+    {% if page.prompt %}
+    <details>
       <summary lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="view_prompt">{{ ui.article.view_prompt }}</summary>
-      <pre style="white-space: pre-wrap; background: #f4f4f4; padding: 0.75em; border-left: 3px solid #ccc; margin-top: 0.5em;">{{ page.prompt }}</pre>
+      <pre>{{ page.prompt | escape }}</pre>
     </details>
-    {%- endif %}
-  </blockquote>
-  {%- endif %}
+    {% endif %}
+  </aside>
+  {% endif %}
 
-  {%- if page.toc %}
-  <nav class="article-toc">
-    <h2 lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="contents">{{ ui.article.contents }}</h2>
-    {{ page.toc | markdownify }}
-  </nav>
-  {%- endif %}
+  <div class="article-reading-layout{% if page.toc %} article-with-toc{% endif %}">
+    {% if page.toc %}
+    <nav class="article-toc" aria-labelledby="article-contents-title">
+      <h2 id="article-contents-title" lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="contents">{{ ui.article.contents }}</h2>
+      {{ page.toc | markdownify }}
+      {% if page.references.size > 0 or page.changelog.size > 0 %}
+      <ul>
+        {% if page.references.size > 0 %}<li><a href="#references" lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="references">{{ ui.article.references }}</a></li>{% endif %}
+        {% if page.changelog.size > 0 %}<li><a href="#changelog" lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="changelog">{{ ui.article.changelog }}</a></li>{% endif %}
+      </ul>
+      {% endif %}
+    </nav>
+    {% endif %}
 
-  <div class="article-body">
-    {{ content }}
+    <div class="article-main">
+      <div class="article-body">{{ content }}</div>
+
+      {% if page.references.size > 0 %}
+      <section class="references" id="references">
+        <h2 lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="references">{{ ui.article.references }}</h2>
+        <ol>
+          {% for ref in page.references %}
+          <li id="reference-{{ forloop.index }}">
+            {% if ref.author %}{{ ref.author | escape }}{% if ref.year %} ({{ ref.year | escape }}){% endif %}. {% endif %}
+            <cite>{% if ref.url %}<a href="{{ ref.url | escape }}">{{ ref.title | escape }}</a>{% else %}{{ ref.title | escape }}{% endif %}</cite>
+            {% if ref.publisher %}. {{ ref.publisher | escape }}{% endif %}
+            {% if ref.note %} &mdash; {{ ref.note | escape }}{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      {% if page.changelog.size > 0 %}
+      <section class="changelog" id="changelog">
+        <h2 lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="changelog">{{ ui.article.changelog }}</h2>
+        <ul>
+          {% for entry in page.changelog %}
+          <li><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date }}</time> &mdash; {{ entry.note }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
   </div>
-
-  {%- if page.references.size > 0 %}
-  <hr>
-  <section class="references">
-    <h2 lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="references">{{ ui.article.references }}</h2>
-    <ol>
-      {%- for ref in page.references %}
-      <li>
-        {%- if ref.url %}<a href="{{ ref.url }}" target="_blank" rel="noopener">{{ ref.title }}</a>{% else %}{{ ref.title }}{% endif %}
-        {%- if ref.note %} — <em>{{ ref.note }}</em>{% endif %}
-      </li>
-      {%- endfor %}
-    </ol>
-  </section>
-  {%- endif %}
-
-  {%- if page.changelog.size > 0 %}
-  <hr>
-  <section class="changelog">
-    <h2 lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="changelog">{{ ui.article.changelog }}</h2>
-    <ul>
-      {%- for entry in page.changelog %}
-      <li><time>{{ entry.date }}</time> — {{ entry.note }}</li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endif %}
-
 </article>
+{% if page.toc %}<script src="{{ '/assets/js/article-reading.js' | relative_url }}" defer></script>{% endif %}
