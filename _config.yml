@@ -54,6 +54,9 @@ collections:
     permalink: /tech/:name/
   poems:
     output: false
+  songs:
+    output: true
+    permalink: /music/:name/
 
 defaults:
   - scope:
@@ -76,3 +79,8 @@ defaults:
       type: tech
     values:
       layout: article
+  - scope:
+      path: ""
+      type: songs
+    values:
+      layout: song

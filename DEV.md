@@ -171,6 +171,20 @@ books and let readers select a title directly from its spine.
 
 ---
 
+## Add a song
+
+- Add a Markdown file in `_songs/` with `title`, `lang`, `track` (release order), and
+  optionally `title_lang` and `format`. Put the story of how the song came to be
+  in the Markdown body. It appears at `/music/<slug>/` and on the artist page.
+- Add `cover` and `cover_alt` when the original artwork is available; `cover`
+  accepts a site-relative path or a remote image URL.
+- Set `youtube_url` to a YouTube watch or share URL when the lyric video is ready.
+  With embedding enabled, the tape deck opens the player and keeps a YouTube link.
+  Without a URL, the transport is disabled.
+- Set `duration` to the song length in `M:SS` format, for example `"3:14"`.
+- Add `genre` and a `credits` list of `role` / `credit` pairs for the release details.
+- Edit the artist name and bio in `_data/music.yml`.
+
 ## Deploy
 
 ```bash

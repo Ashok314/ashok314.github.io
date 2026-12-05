@@ -13,6 +13,9 @@
       } catch (error) {}
     })();
   </script>
+  {%- if page.noindex -%}
+    <meta name="robots" content="noindex">
+  {%- endif -%}
   {%- seo -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="icon" href="{{ "/assets/favicon.svg" | relative_url }}" type="image/svg+xml">
@@ -192,6 +195,9 @@
   </style>
   {%- if page.collection == 'tech' or page.collection == 'cooking' or page.url == '/tech/' or page.url == '/cooking/' or page.url == '/tools/' -%}
     {%- include editorial-styles.html -%}
+  {%- endif -%}
+  {%- if page.url == '/music/' or page.collection == 'songs' -%}
+    {%- include music-styles.html -%}
   {%- endif -%}
   {%- if page.url == '/search/' -%}
   <style>
