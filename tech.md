@@ -40,5 +40,4 @@ ui_page: tech
 </div>
 
 <p><em lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="tech_tagline">{{ ui.pages.tech_tagline }}</em></p>
-<p><span lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="tech_cross_posted">{{ ui.pages.tech_cross_posted }}</span> <a href="https://pi.hashnode.dev">Hashnode</a></p>
 

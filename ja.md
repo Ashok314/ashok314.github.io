@@ -117,13 +117,10 @@ RedditやTwitterからクローリングした日本語テキストとオープ�
 | 💻 [tech.log](/tech/) | 技術記事 |
 | 🍳 [料理](/cooking/) | レシピ・食の記録 |
 
-→ [Hashnode](https://pi.hashnode.dev) でも公開中
-
 ---
 
 ## リンク
 
 - [GitHub](https://github.com/Ashok314)
 - [LinkedIn](https://www.linkedin.com/in/ashok314/)
-- [ブログ](https://pi.hashnode.dev)
 - [旧Googleサイト](https://sites.google.com/view/ashok314)

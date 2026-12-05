@@ -124,13 +124,10 @@ Built a classifier using web-crawled Japanese text (Reddit, Twitter) and open da
 | 💻 [tech.log](/tech/) | Articles & dev notes |
 | 🍳 [Cooking](/cooking/) | Recipes & food experiments |
 
-→ Also on [Hashnode](https://pi.hashnode.dev)
-
 ---
 
 ## Links
 
 - [GitHub](https://github.com/Ashok314)
 - [LinkedIn](https://www.linkedin.com/in/ashok314/)
-- [Blog](https://pi.hashnode.dev)
 - [Old Google Site](https://sites.google.com/view/ashok314)

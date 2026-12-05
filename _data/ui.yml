@@ -68,7 +68,6 @@ en:
     films_empty: Nothing here yet — check back soon.
     tech_title: tech.log
     tech_tagline: Articles, tutorials, opinions, and things worth writing down.
-    tech_cross_posted: Cross-posted on
     cooking_title: Cooking
     cooking_tagline: Recipes, experiments, and things worth eating.
     tools_title: Tools
@@ -246,7 +245,6 @@ ja:
     films_empty: まだ何もありません。もうしばらくお待ちください。
     tech_title: 技術ログ
     tech_tagline: 記事、チュートリアル、意見、そして書き留めておきたいこと。
-    tech_cross_posted: Hashnodeにも掲載
     cooking_title: 料理
     cooking_tagline: レシピ、実験、そして食べる価値のあるもの。
     tools_title: ツール
@@ -424,7 +422,6 @@ ne:
     films_empty: यहाँ अहिलेसम्म केही छैन — चाँडै फेरि हेर्नुहोस्।
     tech_title: प्रविधि लग
     tech_tagline: लेख, ट्युटोरियल, विचार र लेखेर राख्न लायक कुराहरू।
-    tech_cross_posted: Hashnode मा पनि प्रकाशित
     cooking_title: पाककला
     cooking_tagline: रेसिपी, प्रयोग र खान लायक कुराहरू।
     tools_title: उपकरणहरू
@@ -602,7 +599,6 @@ hi:
     films_empty: अभी यहाँ कुछ नहीं है — जल्द फिर देखें।
     tech_title: तकनीक लॉग
     tech_tagline: लेख, ट्यूटोरियल, विचार और लिखकर रखने योग्य बातें।
-    tech_cross_posted: Hashnode पर भी प्रकाशित
     cooking_title: पाककला
     cooking_tagline: रेसिपी, प्रयोग और खाने योग्य चीज़ें।
     tools_title: उपकरण
@@ -780,7 +776,6 @@ kn:
     films_empty: ಇನ್ನೂ ಇಲ್ಲಿ ಏನೂ ಇಲ್ಲ — ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ನೋಡಿ.
     tech_title: ತಂತ್ರಜ್ಞಾನ ಲಾಗ್
     tech_tagline: ಲೇಖನಗಳು, ಟ್ಯುಟೋರಿಯಲ್‌ಗಳು, ಅಭಿಪ್ರಾಯಗಳು ಮತ್ತು ದಾಖಲಿಸಬೇಕಾದ ವಿಚಾರಗಳು.
-    tech_cross_posted: Hashnode ನಲ್ಲಿಯೂ ಪ್ರಕಟಿಸಲಾಗಿದೆ
     cooking_title: ಅಡುಗೆ
     cooking_tagline: ಪಾಕವಿಧಾನಗಳು, ಪ್ರಯೋಗಗಳು ಮತ್ತು ತಿನ್ನಲು ಯೋಗ್ಯವಾದವು.
     tools_title: ಉಪಕರಣಗಳು
