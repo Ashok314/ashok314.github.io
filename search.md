@@ -19,6 +19,7 @@ lang: ja
         <option value="recipe" data-ui-section="search" data-ui-key="recipes">{{ ui.search.recipes }}</option>
         <option value="book" data-ui-section="pages" data-ui-key="books_title">{{ ui.pages.books_title }}</option>
         <option value="film" data-ui-section="pages" data-ui-key="films_title">{{ ui.pages.films_title }}</option>
+        <option value="music" data-ui-section="music" data-ui-key="title">{{ ui.music.title }}</option>
         <option value="poem" data-ui-section="search" data-ui-key="poems">{{ ui.search.poems }}</option>
         <option value="free-writing" data-ui-section="search" data-ui-key="free_writing">{{ ui.search.free_writing }}</option>
       </select>
@@ -46,9 +47,15 @@ lang: ja
   {% assign first_search_item = false %}
 {% endif %}
 {% for item in site.html_pages %}
-  {% if item.url != '/search/' and item.title %}
+  {% if item.url != '/search/' and item.title and item.noindex != true %}
+    {% assign page_type = 'page' %}
+    {% assign page_text = item.content %}
+    {% if item.url == '/music/' %}
+      {% assign page_type = 'music' %}
+      {% capture page_text %}{{ site.data.music.name }} {{ site.data.music.bio }}{% endcapture %}
+    {% endif %}
     {% unless first_search_item %},{% endunless %}
-    {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":"page","lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ item.date | date: '%Y-%m-%d' | default: '' | jsonify }},"content":{{ item.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+    {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":{{ page_type | jsonify }},"lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ item.date | date: '%Y-%m-%d' | default: '' | jsonify }},"content":{{ page_text | markdownify | strip_html | normalize_whitespace | jsonify }}}
     {% assign first_search_item = false %}
   {% endif %}
 {% endfor %}
@@ -77,6 +84,13 @@ lang: ja
   {% unless first_search_item %},{% endunless %}
   {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":{{ review_type | jsonify }},"lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ review_date | date: '%Y-%m-%d' | default: '' | jsonify }},"content":{{ review_text | markdownify | strip_html | normalize_whitespace | jsonify }}}
   {% assign first_search_item = false %}
+{% endfor %}
+{% for item in site.songs %}
+  {% if item.noindex != true %}
+    {% unless first_search_item %},{% endunless %}
+    {"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"type":"music","lang":{{ item.lang | default: site.lang | default: 'en' | jsonify }},"date":{{ item.date | date: '%Y-%m-%d' | default: '' | jsonify }},"content":{{ item.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+    {% assign first_search_item = false %}
+  {% endif %}
 {% endfor %}
 {% for item in site.poems %}
   {% if item.published %}

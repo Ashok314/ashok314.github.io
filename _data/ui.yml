@@ -16,6 +16,15 @@ en:
     creative_tool: Creative tool
     game: Game
     kotoba_description: Save words and phrases from web pages, review them later, and export them as CSV.
+  music:
+    title: Music
+    releases: Releases
+    story: Behind the song
+    credits: Credits
+    play: Play lyric video
+    stop: Stop playback
+    youtube: Watch on YouTube
+    volume: Volume
   reviews:
     genres: Genres
     all_genres: All
@@ -155,6 +164,7 @@ en:
       recipe: Recipe
       book: Book
       film: Film
+      music: Music
       poem: Poem
       free-writing: Free writing
   article:
@@ -194,6 +204,15 @@ ja:
     creative_tool: 制作ツール
     game: ゲーム
     kotoba_description: ウェブページの単語やフレーズを保存し、後で復習したりCSVで書き出したりできます。
+  music:
+    title: 音楽
+    releases: リリース
+    story: 曲が生まれるまで
+    credits: 制作クレジット
+    play: リリックビデオを再生
+    stop: 再生を停止
+    youtube: YouTubeで見る
+    volume: 音量
   reviews:
     genres: ジャンル
     all_genres: すべて
@@ -333,6 +352,7 @@ ja:
       recipe: レシピ
       book: 本
       film: 映画
+      music: 音楽
       poem: 詩
       free-writing: フリーライティング
   article:
@@ -372,6 +392,15 @@ ne:
     creative_tool: सिर्जनात्मक उपकरण
     game: खेल
     kotoba_description: वेबपेजका शब्द र वाक्यांश सुरक्षित गर्नुहोस्, पछि दोहोर्‍याउनुहोस् र CSV मा निर्यात गर्नुहोस्।
+  music:
+    title: सङ्गीत
+    releases: रिलिजहरू
+    story: गीतको कथा
+    credits: निर्माण श्रेय
+    play: गीतको भिडियो बजाउनुहोस्
+    stop: बजाउन रोक्नुहोस्
+    youtube: YouTube मा हेर्नुहोस्
+    volume: आवाजको स्तर
   reviews:
     genres: विधा
     all_genres: सबै
@@ -511,6 +540,7 @@ ne:
       recipe: रेसिपी
       book: पुस्तक
       film: फिल्म
+      music: सङ्गीत
       poem: कविता
       free-writing: स्वतन्त्र लेखन
   article:
@@ -550,6 +580,15 @@ hi:
     creative_tool: रचनात्मक टूल
     game: खेल
     kotoba_description: वेब पेजों से शब्द और वाक्यांश सहेजें, बाद में दोहराएँ और CSV में निर्यात करें।
+  music:
+    title: संगीत
+    releases: रिलीज़
+    story: गीत के पीछे की कहानी
+    credits: निर्माण श्रेय
+    play: गीत का वीडियो चलाएँ
+    stop: वीडियो रोकें
+    youtube: YouTube पर देखें
+    volume: आवाज़
   reviews:
     genres: शैलियाँ
     all_genres: सभी
@@ -689,6 +728,7 @@ hi:
       recipe: रेसिपी
       book: किताब
       film: फ़िल्म
+      music: संगीत
       poem: कविता
       free-writing: मुक्त लेखन
   article:
@@ -728,6 +768,15 @@ kn:
     creative_tool: ಸೃಜನಾತ್ಮಕ ಸಾಧನ
     game: ಆಟ
     kotoba_description: ವೆಬ್ ಪುಟಗಳಿಂದ ಪದಗಳು ಮತ್ತು ಪದಗುಚ್ಛಗಳನ್ನು ಉಳಿಸಿ, ನಂತರ ಅವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು CSV ಆಗಿ ರಫ್ತು ಮಾಡಿ.
+  music:
+    title: ಸಂಗೀತ
+    releases: ಬಿಡುಗಡೆಗಳು
+    story: ಹಾಡಿನ ಹಿಂದಿನ ಕಥೆ
+    credits: ನಿರ್ಮಾಣದ ಶ್ರೇಯಸ್ಸು
+    play: ಹಾಡಿನ ವೀಡಿಯೊ ಪ್ಲೇ ಮಾಡಿ
+    stop: ಪ್ಲೇಬ್ಯಾಕ್ ನಿಲ್ಲಿಸಿ
+    youtube: YouTube ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ
+    volume: ಧ್ವನಿ ಮಟ್ಟ
   reviews:
     genres: ಪ್ರಕಾರಗಳು
     all_genres: ಎಲ್ಲಾ
@@ -867,6 +916,7 @@ kn:
       recipe: ಪಾಕವಿಧಾನ
       book: ಪುಸ್ತಕ
       film: ಚಲನಚಿತ್ರ
+      music: ಸಂಗೀತ
       poem: ಕವಿತೆ
       free-writing: ಮುಕ್ತ ಬರಹ
   article:

@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{% assign interface_lang = page.ui_lang | default: site.ui_lang | default: "en" %}
+{% assign ui = site.data.ui[interface_lang] | default: site.data.ui.en %}
+{% assign track_lang = page.title_lang | default: page.lang %}
+<article class="music-song">
+  <a class="music-back" href="{{ '/music/' | relative_url }}" lang="{{ interface_lang }}" data-ui-section="music" data-ui-key="title">{{ ui.music.title }}</a>
+  <header class="music-song-heading">
+    {% if page.format or page.duration or page.genre %}
+    <p class="music-stamp">
+      {% if page.format %}{{ page.format | escape }}{% endif %}
+      {% if page.duration %}{% if page.format %} &middot; {% endif %}{{ page.duration | escape }}{% endif %}
+      {% if page.genre %}{% if page.format or page.duration %} &middot; {% endif %}{{ page.genre | escape }}{% endif %}
+    </p>
+    {% endif %}
+    <h1 lang="{{ track_lang }}">{{ page.title | escape }}</h1>
+  </header>
+
+  <div class="music-song-layout">
+    <div class="music-player">
+      <div class="music-deck" data-song-deck>
+        <div class="music-disc-section">
+          <div class="music-lcd">
+            <span class="music-track-index" aria-hidden="true">{% if page.track < 10 %}0{% endif %}{{ page.track }}</span>
+            <span class="music-track-title" lang="{{ track_lang }}">
+              <span class="music-track-scroll">
+                <span>{{ page.title | escape }}</span>
+                <span class="music-track-repeat" aria-hidden="true">{{ page.title | escape }}</span>
+              </span>
+            </span>
+          </div>
+          <span class="music-disc-tray" aria-hidden="true"></span>
+        </div>
+        <div class="music-deck-dial">
+          <div class="music-volume">
+            <input type="range" min="0" max="100" value="75" disabled data-song-volume lang="{{ interface_lang }}" aria-label="{{ ui.music.volume | escape }}" title="{{ ui.music.volume | escape }}" data-ui-aria-section="music" data-ui-aria-key="volume" data-ui-title-section="music" data-ui-title-key="volume">
+            <span class="music-volume-cap" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="music-tape-section">
+          <div class="music-tape-door" aria-hidden="true">
+            <div class="music-cassette">
+              <div class="music-tape-window">
+                <span class="music-tape-reel"></span>
+                <span class="music-tape-band"></span>
+                <span class="music-tape-reel"></span>
+              </div>
+            </div>
+          </div>
+          <div class="music-transport">
+          {% if page.youtube_url %}
+          <a class="music-transport-key" data-song-play href="{{ page.youtube_url | escape }}" lang="{{ interface_lang }}" aria-label="{{ ui.music.play | escape }}" title="{{ ui.music.play | escape }}" data-ui-aria-section="music" data-ui-aria-key="play" data-ui-title-section="music" data-ui-title-key="play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </a>
+          {% else %}
+          <button class="music-transport-key" type="button" disabled lang="{{ interface_lang }}" aria-label="{{ ui.music.play | escape }}" data-ui-aria-section="music" data-ui-aria-key="play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          {% endif %}
+          <button class="music-transport-key" data-song-stop type="button" disabled lang="{{ interface_lang }}" aria-label="{{ ui.music.stop | escape }}" title="{{ ui.music.stop | escape }}" data-ui-aria-section="music" data-ui-aria-key="stop" data-ui-title-section="music" data-ui-title-key="stop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+          </button>
+          </div>
+        </div>
+      </div>
+      {% if page.youtube_url %}
+      <div class="music-video" data-song-video data-title="{{ page.title | escape }}" hidden></div>
+      <a class="music-watch" href="{{ page.youtube_url | escape }}" lang="{{ interface_lang }}" data-ui-section="music" data-ui-key="youtube">{{ ui.music.youtube }}</a>
+      {% endif %}
+    </div>
+
+    <section class="music-story" aria-labelledby="music-story">
+      {% if page.cover %}
+      <img class="music-cover" src="{{ page.cover | relative_url | escape }}" alt="{{ page.cover_alt | default: page.title | escape }}" decoding="async">
+      {% endif %}
+      <h2 id="music-story" lang="{{ interface_lang }}" data-ui-section="music" data-ui-key="story">{{ ui.music.story }}</h2>
+      {{ content }}
+      {% if page.credits.size > 0 %}
+      <section class="music-credits" aria-labelledby="music-credits">
+        <h2 id="music-credits" lang="{{ interface_lang }}" data-ui-section="music" data-ui-key="credits">{{ ui.music.credits }}</h2>
+        <dl>
+          {% for entry in page.credits %}
+          <div>
+            <dt>{{ entry.role | escape }}</dt>
+            <dd>{{ entry.credit | escape }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </section>
+      {% endif %}
+    </section>
+  </div>
+</article>
+{% if page.youtube_url %}<script src="{{ '/assets/js/song-player.js' | relative_url }}" defer></script>{% endif %}
