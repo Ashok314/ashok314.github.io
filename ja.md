@@ -10,7 +10,9 @@ lang: ja
 
 ## 自己紹介
 
-大阪のソフトウェアエンジニアです。修士では分離ロジックによるソフトウェア検証を研究し、現在は Eigyo Mfg でデータチームをリードしています。
+プログラミング言語の研究を背景に持つフルスタックWebエンジニアです。
+
+修士研究は分離ロジックを用いたソフトウェアテストです。
 
 ---
 
@@ -20,9 +22,9 @@ lang: ja
 Eigyo Mfg Co., Ltd. *(2024年9月 ～ 現在)*  
 Eigyo Engine は製造業向けの営業支援サービスです。企業データベースを材質・加工方法・ロット・部署などで検索し、営業が使うリストを作るのが中核です。
 
-- データチーム（当時6名、現在3名）をリードし、データ管理とその検索・リスト作成機能を担当
+- データチーム（本人を含む4名、現在3名）をリードし、データ管理とその検索・リスト作成機能を担当
 - レイクハウス上の中央データ管理システムと変更依頼システムを設計・開発・リリースし、Eigyo Engine などの各システムへデータを供給
-- 事業分析用の社内会議録音・文字起こしツールを主導して開発。1年で約8,000件の会議を記録
+- 事業分析用の社内会議録音・文字起こしツールを6名のチームで主導して開発。1年で約8,000件の会議を記録
 - *NestJS, NextJS, GraphQL, TypeScript, Django, Lakehouse, AWS, Terraform*
 
 <small><em>2024年4月 ～ 8月: HSPビザ手続きの遅れ、休暇、ネパールでの結婚による離職期間。</em></small>
@@ -58,8 +60,10 @@ Meetscom株式会社 *(2019年3月 ～ 2020年2月)*
 
 | プロジェクト | 説明 | 技術 |
 |---|---|---|
-| [yakiben](https://github.com/Ashok314/yakiben) | 日本のお弁当事前注文システム。顧客向けと管理者向けを両方開発。[顧客](https://ashok314.github.io/yakiben/customer/) · [管理](https://ashok314.github.io/yakiben/admin/) | Vue 3, TypeScript, Supabase |
+| [yakiben](https://github.com/Ashok314/yakiben) | お弁当の事前注文。顧客向けと管理者向けを開発。[顧客](https://ashok314.github.io/yakiben/customer/) · [管理](https://ashok314.github.io/yakiben/admin/) | Vue 3, TypeScript, Supabase |
 | [election-np](https://github.com/Ashok314/election-np) | ネパール選挙のリアルタイムダッシュボード。インタラクティブ地図を含む全体を開発。[公開版](https://ashok314.github.io/election-np/) | React, Vite, Supabase, Puppeteer |
+
+[Achyaben](https://achyaben.github.io/) は、飲食店で動いている yakiben です。大手の配達サービスは売上の半分以上を取るので、店に残るのは半分以下です。こちらは店が売上をすべて受け取ります。yakiben を始めた理由はそれです。
 
 ---
 
@@ -108,7 +112,7 @@ JSIC L1 *(2018年12月 ～ 2019年2月)*
 | フレームワーク | NestJS, NextJS, Angular, Django, Echo, Flutter, Vue.js |
 | クラウド・ツール | AWS, Docker, Git, Terraform, Postman, DynamoDB, PostgreSQL |
 | データ・インフラ | Lakehouse / ビッグデータ, CI/CD |
-| 研究 | 分離ロジック, SATソルバー, ソフトウェア検証 |
+| 研究 | 分離ロジック, SATソルバー, ソフトウェアテスト |
 | 語学 | ネパール語（母国語）、ヒンディー語（母国語）、英語（流暢）、日本語 — BJT J3（JLPT N2相当） |
 
 ---

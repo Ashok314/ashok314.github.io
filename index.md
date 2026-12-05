@@ -8,7 +8,9 @@ layout: home
 
 ## About
 
-I am a software engineer in Osaka. My master's research was on software verification with Separation Logic, and I now lead the data team at Eigyo Mfg.
+I am a software engineer with a background in programming language research and full-stack web development.
+
+The master's research was software testing using Separation Logic.
 
 ---
 
@@ -18,9 +20,9 @@ I am a software engineer in Osaka. My master's research was on software verifica
 Eigyo Mfg Co., Ltd. *(Sep 2024 – Present)*  
 Eigyo Engine is the company's manufacturing sales product. Its core is searching a company database, by material, process, lot size, and department, and building the target lists sales uses.
 
-- Lead the data team (6 people, now 3) that owns data management and that search-and-list feature
-- Designed, developed, and released the central data management system on a lakehouse, and the change-request system that supply data to products such as Eigyo Engine
-- Led development of the internal meeting recording and transcription tool used for business analysis. About 8,000 meetings were recorded in a year
+- Lead the data team (4 people, including me, now 3) that owns data management and that search-and-list feature
+- Designed, developed, and released the central data management system on a lakehouse, and the change-request system that supplies data to products such as Eigyo Engine
+- Led a team of 6 on the internal meeting recording and transcription tool used for business analysis. About 8,000 meetings were recorded in a year
 - *NestJS, NextJS, GraphQL, TypeScript, Django, Lakehouse, AWS, Terraform*
 
 <small><em>Apr 2024 – Aug 2024: career break for an HSP visa processing delay, vacation, and marriage in Nepal.</em></small>
@@ -42,7 +44,7 @@ AI Infinity Co., Ltd. *(Jun 2021 – Jan 2023)*
 
 <small><em>After graduation (Mar 2021): job search for 2–3 months.</em></small>
 
-<small><em>Aug 2020 – Oct 2020: part-time work from home at Sakai lab (2 months), during the master's.</em></small>
+<small><em>Aug 2020 – Oct 2020: part-time work from home at <a href="https://sakailab.com/">Sakai Laboratory, Waseda University</a> (2 months), during the master's. The project was relevance accessor.</em></small>
 
 **Software Development Support (Part-time Intern)**  
 Meetscom Inc. *(Mar 2019 – Feb 2020)*  
@@ -56,8 +58,10 @@ Meetscom Inc. *(Mar 2019 – Feb 2020)*
 
 | Project | Description | Stack |
 |---|---|---|
-| [yakiben](https://github.com/Ashok314/yakiben) | Japanese lunch-box pre-order system. I built the customer and admin apps. [Customer](https://ashok314.github.io/yakiben/customer/) · [Admin](https://ashok314.github.io/yakiben/admin/) | Vue 3, TypeScript, Supabase |
+| [yakiben](https://github.com/Ashok314/yakiben) | Lunch-box pre-order. I built the customer and admin apps. [Customer](https://ashok314.github.io/yakiben/customer/) · [Admin](https://ashok314.github.io/yakiben/admin/) | Vue 3, TypeScript, Supabase |
 | [election-np](https://github.com/Ashok314/election-np) | Real-time Nepal election dashboard with an interactive map. I built it. [Live](https://ashok314.github.io/election-np/) | React, Vite, Supabase, Puppeteer |
+
+[Achyaben](https://achyaben.github.io/) is the yakiben running in a restaurant. A major delivery service keeps more than half of the sale, so the shop keeps less than half. Here the shop keeps the whole sale, and that is why yakiben exists.
 
 ---
 
@@ -106,7 +110,7 @@ B.E. in Computer Science Engineering *(2014 – 2018)*
 | Frameworks | NestJS, NextJS, Angular, Django, Echo, Flutter, Vue.js |
 | Cloud & Tools | AWS, Docker, Git, Terraform, Postman, DynamoDB, PostgreSQL |
 | Data & Infra | Lakehouse / Big Data, CI/CD |
-| Research | Separation Logic, SAT Solvers, Software Verification |
+| Research | Separation Logic, SAT Solvers, Software Testing |
 | Human Languages | Nepali (native), Hindi (native), English (fluent), Japanese — BJT J3 (equivalent to JLPT N2) |
 
 ---
