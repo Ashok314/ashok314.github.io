@@ -8,7 +8,7 @@ nepal → bangalore → tokyo → osaka
 
 engineer by day. researcher by conviction. cook by necessity. poet by accident.
 
-always been in AI — before it was cool, before it was everywhere, before everyone had an opinion.
+i have worked on AI products. not all of my work is AI.
 
 ---
 
@@ -18,14 +18,7 @@ now i build things people actually use.
 
 the gap between those two sentences is where i live.
 
----
-
-**things i've built on my own time**
-
-→ [`yakiben`](https://github.com/Ashok314/yakiben) — lunch box ordering system. PWA. because hunger doesn't wait.  
-→ [`election-np`](https://github.com/Ashok314/election-np) — real-time nepal election map. because data should be visible.  
-→ [`nlp`](https://github.com/Ashok314/nlp) — japanese profanity filter. language is complicated.  
-→ [`Rnotebook`](https://github.com/Ashok314/Rnotebook) — nasa dataset. bugs in space, analysed on earth.
+the rest is on the site.
 
 ---
 

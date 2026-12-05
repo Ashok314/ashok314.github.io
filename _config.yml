@@ -6,8 +6,7 @@ lang: en
 ui_lang: ja
 supported_ui_langs: [ja, en, ne, hi, kn]
 description: >-
-  Software Engineer & Researcher. Programming Languages, Software Verification,
-  Separation Logic. Based in Tokyo.
+  Software Engineer. Master's research in software verification. Currently in Osaka.
 
 url: "https://ashok314.github.io"
 baseurl: ""

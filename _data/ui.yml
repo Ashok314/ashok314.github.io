@@ -54,7 +54,7 @@ en:
     contrast: High contrast
   footer:
     display_name: Ashok Acharya
-    description: Software Engineer & Researcher. Programming Languages, Software Verification, Separation Logic. Based in Tokyo.
+    description: Software Engineer. Master's research in software verification. Currently in Osaka.
     report_issue: Report an issue
     issue_title: Issue on
     issue_page: Page
@@ -231,7 +231,7 @@ ja:
     contrast: ハイコントラスト
   footer:
     display_name: アチャリャ・アソック
-    description: ソフトウェアエンジニア・研究者。プログラミング言語、ソフトウェア検証、分離論理。東京を拠点に活動。
+    description: ソフトウェアエンジニア。修士ではソフトウェア検証を研究。現在は大阪。
     report_issue: 問題を報告
     issue_title: ページの問題
     issue_page: ページ
@@ -408,7 +408,7 @@ ne:
     contrast: उच्च कन्ट्रास्ट
   footer:
     display_name: अशोक आचार्य
-    description: सफ्टवेयर इन्जिनियर तथा अनुसन्धानकर्ता। प्रोग्रामिङ भाषा, सफ्टवेयर प्रमाणीकरण र सेपरेसन लजिक। टोकियोमा आधारित।
+    description: सफ्टवेयर इन्जिनियर। स्नातकोत्तरमा सफ्टवेयर प्रमाणीकरणको अनुसन्धान। हाल ओसाका।
     report_issue: समस्या रिपोर्ट गर्नुहोस्
     issue_title: पृष्ठमा समस्या
     issue_page: पृष्ठ
@@ -585,7 +585,7 @@ hi:
     contrast: उच्च कंट्रास्ट
   footer:
     display_name: अशोक आचार्य
-    description: सॉफ्टवेयर इंजीनियर और शोधकर्ता। प्रोग्रामिंग भाषाएँ, सॉफ्टवेयर सत्यापन और सेपरेशन लॉजिक। टोक्यो में स्थित।
+    description: सॉफ्टवेयर इंजीनियर। मास्टर में सॉफ्टवेयर सत्यापन पर शोध। इस समय ओसाका में।
     report_issue: समस्या की रिपोर्ट करें
     issue_title: पृष्ठ पर समस्या
     issue_page: पृष्ठ
@@ -762,7 +762,7 @@ kn:
     contrast: ಹೆಚ್ಚಿನ ಕಾಂಟ್ರಾಸ್ಟ್
   footer:
     display_name: ಅಶೋಕ್ ಆಚಾರ್ಯ
-    description: ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್ ಮತ್ತು ಸಂಶೋಧಕ. ಪ್ರೋಗ್ರಾಮಿಂಗ್ ಭಾಷೆಗಳು, ಸಾಫ್ಟ್‌ವೇರ್ ಪರಿಶೀಲನೆ ಮತ್ತು ಸೆಪರೇಷನ್ ಲಾಜಿಕ್. ಟೋಕಿಯೋದಲ್ಲಿ ನೆಲೆಸಿದ್ದಾರೆ.
+    description: ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್. ಸ್ನಾತಕೋತ್ತರದಲ್ಲಿ ಸಾಫ್ಟ್‌ವೇರ್ ಪರಿಶೀಲನೆಯ ಸಂಶೋಧನೆ. ಪ್ರಸ್ತುತ ಒಸಾಕಾದಲ್ಲಿ.
     report_issue: ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ
     issue_title: ಪುಟದಲ್ಲಿ ಸಮಸ್ಯೆ
     issue_page: ಪುಟ

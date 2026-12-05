@@ -35,7 +35,7 @@
 
       <div class="footer-col footer-col-3">
         <p lang="{{ interface_lang }}" data-ui-section="footer" data-ui-key="description">{{ ui.footer.description }}</p>
-        <p><small>Updated at: {{ site.time | date: "%b %-d, %Y" }}</small></p>
+        <p><small><span lang="{{ interface_lang }}" data-ui-section="article" data-ui-key="updated">{{ ui.article.updated }}</span> <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%Y-%m-%d" }}</time></small></p>
       </div>
     </div>
 
