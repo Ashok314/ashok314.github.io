@@ -10,7 +10,7 @@ layout: default
     <h1 class="page-heading"{% if page.ui_page %} lang="{{ interface_lang }}" data-ui-section="pages" data-ui-key="{{ page_title_key }}" data-ui-document-title{% endif %}>{{ ui.pages[page_title_key] | default: page.title }}</h1>
   {%- endif -%}
 
-  {{ content }}
+  {% if page.profile %}{% include profile.html %}{% else %}{{ content }}{% endif %}
 
   {%- if site.posts.size > 0 -%}
     <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>

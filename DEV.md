@@ -255,9 +255,7 @@ No layout changes needed — renders automatically.
 
 ### Update the profile
 
-- English → `index.md`
-- Japanese → `ja.md`
-- Both files should stay in sync for any factual changes (job titles, skills, etc.)
+Edit `_data/profile.yml`. Both homepages render that file. `index.md` and `ja.md` only choose the language. English and Japanese for the same sentence sit on the same item (`en` / `ja`), the same idea as `_data/ui.yml`, paired instead of split into two files. URLs live under `urls`. Counts live under `facts`, and a sentence that uses one is split around that number (`before`, `fact`, `after`) so the template prints it. No token replacement.
 
 ### Update nav order
 

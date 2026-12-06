@@ -1,0 +1,280 @@
+facts:
+  data_team_was: "4"
+  data_team_now: "3"
+  meeting_team: "6"
+  meetings: "8,000"
+  ai_team: "10"
+
+urls:
+  github: https://github.com/Ashok314
+  linkedin: https://www.linkedin.com/in/ashok314/
+  google: https://sites.google.com/view/ashok314#home
+  sakai: https://sakailab.com/
+  koetomo: https://koetomo.fun/
+  yakiben_repo: https://github.com/Ashok314/yakiben
+  yakiben: https://ashok314.github.io/yakiben/
+  achyaben: https://achyaben.github.io/customer/#/
+  election_repo: https://github.com/Ashok314/election-np
+  election: https://ashok314.github.io/election-np/
+  thesis: https://www.waseda.jp/fsci/assets/uploads/2021/04/8c576477c2a327565a235bef80c6dfde.pdf
+  terauchi: https://terauchi.w.waseda.jp/
+  terauchi_students: https://terauchi.w.waseda.jp/paststudents.html
+  flood: https://github.com/h4syy/nepal-flood-bulletin/pull/12
+  flood_search: https://github.com/h4syy/nepal-flood-bulletin/pull/10
+  covid: https://github.com/reustle/covid19japan/pull/473
+  docs: https://github.com/github/docs/pull/2030
+  clowdr: https://github.com/clowdr-app/clowdr-web-app/issues/275
+
+tagline:
+  en: "Software Engineer — Tokyo, Japan (Currently: Osaka)"
+  ja: "ソフトウェアエンジニア — 東京（現在：大阪）"
+
+headings:
+  about: {en: About, ja: 自己紹介}
+  work: {en: Work History, ja: 職務経歴}
+  projects: {en: Featured Projects, ja: 注目プロジェクト}
+  project: {en: Project, ja: プロジェクト}
+  description: {en: Description, ja: 説明}
+  stack: {en: Stack, ja: 技術}
+  live: {en: Live, ja: 公開版}
+  oss: {en: Open source, ja: オープンソース}
+  education: {en: Education, ja: 学歴}
+  skills: {en: Technical Skills, ja: スキル}
+  skill_category: {en: Category, ja: カテゴリ}
+  skill_tech: {en: Technologies, ja: 技術}
+  academic: {en: Academic Projects, ja: 研究・学術プロジェクト}
+  awards: {en: Awards & Highlights, ja: 受賞・実績}
+  writing: {en: Writing, ja: 執筆・ノート}
+  links: {en: Links, ja: リンク}
+
+about:
+  en:
+    - I am a software engineer with a background in programming language research and full-stack web development.
+    - The master's research was software testing using Separation Logic.
+  ja:
+    - プログラミング言語の研究を背景に持つフルスタックWebエンジニアです。
+    - 修士研究は分離ロジックを用いたソフトウェアテストです。
+
+jobs:
+  - role: {en: "Full-Stack Engineer → Data Team Lead", ja: "フルスタックエンジニア → データチームリード"}
+    org: {en: "Eigyo Mfg Co., Ltd.", ja: "Eigyo Mfg Co., Ltd."}
+    when: {en: Sep 2024 – Present, ja: 2024年9月 ～ 現在}
+    summary:
+      en: Eigyo Engine is the company's manufacturing sales product. Its core is searching a company database, by material, process, lot size, and department, and building the target lists sales uses.
+      ja: Eigyo Engine は製造業向けの営業支援サービスです。企業データベースを材質・加工方法・ロット・部署などで検索し、営業が使うリストを作るのが中核です。
+    points:
+      - before: {en: "Lead the data team (", ja: "データチーム（本人を含む"}
+        fact: data_team_was
+        mid: {en: " people, including me, now ", ja: "名、現在"}
+        fact2: data_team_now
+        after: {en: ") that owns data management and that search-and-list feature", ja: "名）をリードし、データ管理とその検索・リスト作成機能を担当"}
+      - en: Designed, developed, and released the central data management system on a lakehouse, and the change-request system that supplies data to products such as Eigyo Engine
+        ja: レイクハウス上の中央データ管理システムと変更依頼システムを設計・開発・リリースし、Eigyo Engine などの各システムへデータを供給
+      - before: {en: "Led a team of ", ja: "事業分析用の社内会議録音・文字起こしツールを"}
+        fact: meeting_team
+        mid: {en: " on the internal meeting recording and transcription tool used for business analysis. About ", ja: "名のチームで主導して開発。1年で約"}
+        fact2: meetings
+        after: {en: " meetings were recorded in a year", ja: "件の会議を記録"}
+    stack: NestJS, NextJS, GraphQL, TypeScript, Django, Lakehouse, AWS, Terraform
+    gaps:
+      - en: "Apr 2024 – Aug 2024: career break for an HSP visa processing delay, vacation, and marriage in Nepal."
+        ja: "2024年4月 ～ 8月: HSPビザ手続きの遅れ、休暇、ネパールでの結婚による離職期間。"
+  - role: {en: Full-Stack Engineer, ja: フルスタックエンジニア}
+    org: {en: "Pricing Studio Co., Ltd.", ja: 株式会社プライシングスタジオ}
+    when: {en: Mar 2023 – Feb 2024, ja: 2023年3月 ～ 2024年2月}
+    points:
+      - en: Developed and released a survey collection tool from scratch. The APIs were in Go, and I tested them with Postman
+        ja: アンケート収集ツールをゼロから開発してリリース。APIはGoで、Postmanでテスト
+      - en: Built internal web authentication system
+        ja: 社内Web認証システムの構築
+      - en: Managed company media, collaborated with marketing and design teams
+        ja: 自社メディアの運用・マーケティング・デザインチームとの連携
+    stack: Angular, Go (Echo), Postman, DynamoDB, AWS, Docker
+    gaps:
+      - en: "Feb 2023: job search."
+        ja: "2023年2月: 就職活動。"
+  - role: {en: AI Engineer, ja: AIエンジニア}
+    org: {en: "AI Infinity Co., Ltd.", ja: AI Infinity株式会社}
+    when: {en: Jun 2021 – Jan 2023, ja: 2021年6月 ～ 2023年1月}
+    points:
+      - before: {en: "Led ", ja: "AIコンサルタント"}
+        fact: ai_team
+        after: {en: " AI consultants — AI engineers, software engineers, new graduates, and researchers — building an AI product that transcribes meetings and flags their content", ja: "名（AIエンジニア、ソフトウェアエンジニア、新卒、研究者）のチームをリードし、会議の文字起こしと内容のフラグ付けを行うAI製品を開発"}
+      - en: Deployed it on customer sites, and ran a dedicated-server proof of concept for a few customers
+        ja: 顧客サイトへ導入し、一部は専用サーバーでの概念実証（PoC）として展開
+    stack: Ruby, PHP, Vue.js, AWS (EC2), WebSocket
+    gaps:
+      - en: "After graduation (Mar 2021): job search for 2–3 months."
+        ja: "2021年3月の修了後: 就職活動（2～3か月）。"
+      - before: {en: "Aug 2020 – Oct 2020: part-time work from home at ", ja: "2020年8月 ～ 10月: 修士在学中、"}
+        href: sakai
+        label: {en: "Sakai Laboratory, Waseda University", ja: 早稲田大学 酒井研究室}
+        after: {en: " (2 months), during the master's. The project was relevance accessor.", ja: "で在宅パートタイム（2か月）。プロジェクトは relevance accessor。"}
+  - role: {en: Software Development Support (Part-time Intern), ja: ソフトウェア開発サポート（パートタイムインターン）}
+    org: {en: Meetscom Inc., ja: Meetscom株式会社}
+    when: {en: Mar 2019 – Feb 2020, ja: 2019年3月 ～ 2020年2月}
+    points:
+      - before: {en: "Built the voice-community site ", ja: "ボイスコミュニティサイト "}
+        href: koetomo
+        label: {en: "KoeTomo (声とも)", ja: "KoeTomo（声とも）"}
+        after: {en: ", which is still live", ja: " を開発。現在も公開中"}
+      - en: Sentiment analysis on user-comment data from that site
+        ja: 同サイトのユーザーコメントデータを対象に感情分析
+    stack: Vue.js, Swift (Vapor), Node.js, Python (SageMaker, Redshift), AWS
+
+projects:
+  - name: yakiben
+    repo: yakiben_repo
+    live: yakiben
+    stack: Vue 3, TypeScript, Supabase
+    en: Lunch-box pre-order.
+    ja: お弁当の事前注文。
+  - name: election-np
+    repo: election_repo
+    live: election
+    stack: React, Vite, Supabase, Puppeteer
+    en: Real-time Nepal election dashboard with an interactive map. I built it.
+    ja: ネパール選挙のリアルタイムダッシュボード。インタラクティブ地図を含む全体を開発。
+
+yakiben_note:
+  en: is the yakiben running in a restaurant. A major delivery service keeps more than half of the sale, so the shop keeps less than half. Here the shop keeps the whole sale, and that is why yakiben exists.
+  ja: は、飲食店で動いている yakiben です。大手の配達サービスは売上の半分以上を取るので、店に残るのは半分以下です。こちらは店が売上をすべて受け取ります。yakiben を始めた理由はそれです。
+
+oss:
+  - label: {en: "Code, merged", ja: "コード（マージ済み）"}
+    items:
+      - title: Nepal Flood Bulletin
+        href: flood
+        before: {en: "added OPMCM lost-and-found data, and ", ja: "OPMCM の迷子・拾得情報を追加し、"}
+        also: flood_search
+        also_label: {en: moved search onto the server, ja: 検索をサーバー側へ移動}
+  - label: {en: "Translation, merged", ja: "翻訳（マージ済み）"}
+    items:
+      - title: covid19japan
+        href: covid
+        en: added the Nepali translation
+        ja: ネパール語訳を追加
+  - label: {en: "Documentation, merged", ja: "ドキュメント（マージ済み）"}
+    items:
+      - title: GitHub Docs
+        href: docs
+        en: fixed a broken <code>issue_comment</code> webhook link
+        ja: <code>issue_comment</code> Webhook の切れたリンクを修正
+  - label: {en: Bug report, ja: バグ報告}
+    items:
+      - title: Clowdr
+        href: clowdr
+        en: 'reported chat times that showed "1:00" with no AM/PM'
+        ja: チャットの時刻が「1:00」とだけ表示され、午前・午後が分からない問題を報告
+
+education:
+  - title: {en: Waseda University, ja: 早稲田大学}
+    place: {en: "Tokyo, Japan", ja: 東京}
+    line: {en: M.S. in Computer Science, ja: 情報理工学研究科 修士課程 修了}
+    when: {en: Mar 2019 – Mar 2021, ja: 2019年 ～ 2021年}
+    thesis_label: {en: "Thesis:", ja: "修士論文："}
+    thesis_name: {en: Program Testing Using Separation Logic Formula, ja: 分離ロジック式を用いたプログラムテスト}
+    thesis_note: {en: "2020年度 基幹理工学研究科 修士論文 — 情報理工・情報通信専攻", ja: "2020年度 基幹理工学研究科 修士論文 — 情報理工・情報通信専攻"}
+    lab_label: {en: "Research Lab (M.S.):", ja: "修士研究室："}
+    lab_name: {en: Terauchi Laboratory, ja: 寺内研究室}
+    lab_students: {en: Past Students, ja: 修了生一覧}
+  - title: {en: Japanese Language, ja: 日本語}
+    place: {en: "Tokyo, Japan", ja: 東京}
+    line: {en: JSIC L1, ja: JSIC L1}
+    when: {en: Dec 2018 – Feb 2019, ja: 2018年12月 ～ 2019年2月}
+    note:
+      en: A 3-month course in basic Japanese language skills for work (JSIC L1), run by the Ministry of Labour, Government of Japan.
+      ja: 厚生労働省による、就労のための日本語基礎コース（JSIC L1）、3か月。
+  - title: {en: "SJCIT, Visvesvaraya Technological University (VTU)", ja: "SJCIT, Visvesvaraya Technological University (VTU)"}
+    place: {en: "Bangalore, India", ja: "バンガロール, インド"}
+    line: {en: B.E. in Computer Science Engineering, ja: コンピュータサイエンス工学 学士}
+    when: {en: 2014 – 2018, ja: 2014年 ～ 2018年}
+
+skills:
+  - label: {en: Languages, ja: 言語}
+    value: TypeScript, Python, Go
+  - label: {en: Frameworks, ja: フレームワーク}
+    value: NestJS, NextJS, Angular, Django, Echo, Flutter, Vue.js
+  - label: {en: Cloud & Tools, ja: クラウド・ツール}
+    value: AWS, Docker, Git, Terraform, Postman, DynamoDB, PostgreSQL
+  - label: {en: Data & Infra, ja: データ・インフラ}
+    value: {en: "Lakehouse / Big Data, CI/CD", ja: "Lakehouse / ビッグデータ, CI/CD"}
+  - label: {en: Research, ja: 研究}
+    value: {en: "Separation Logic, SAT Solvers, Software Testing", ja: "分離ロジック, SATソルバー, ソフトウェアテスト"}
+  - label: {en: Human Languages, ja: 語学}
+    value:
+      en: Nepali (native), Hindi (native), English (fluent), Japanese — BJT J3 (equivalent to JLPT N2)
+      ja: ネパール語（母国語）、ヒンディー語（母国語）、英語（流暢）、日本語 — BJT J3（JLPT N2相当）
+
+academic:
+  - title: {en: Program Testing Using Separation Logic Formula, ja: 分離ロジック式を用いたプログラムテスト}
+    note: {en: "Master's Thesis, 2020", ja: "修士論文, 2020"}
+    thesis: true
+    en: Developed a test system that represents C programs as Separation Logic formulas, converts them to first-order logic, and automatically generates test cases using SAT solvers to verify pointer memory safety in programs with dynamic memory allocation.
+    ja: Cプログラムを分離ロジック式で表現し、一階述語論理式に変換。SATソルバーを用いてテストケースを自動生成し、動的メモリを使用するプログラムのポインタ安全性を検証するテストシステムを開発。
+  - title: {en: "Software Quality Assurance — Analysis & Prediction", ja: "ソフトウェア品質保証 — 分析・予測"}
+    note: {en: "2020", ja: "2020年"}
+    en: Analyzed software defect metrics on the NASA KC1 dataset using R, and built prediction models for software defect classification.
+    ja: NASAのKC1データセットを用いてRによるソフトウェア欠陥メトリクスの分析と予測モデルを構築。
+  - title: {en: "Japanese Profanity Filter — NLP/ML Project", ja: "日本語不適切表現フィルター — NLP/MLプロジェクト"}
+    note: {en: "2019", ja: "2019年"}
+    en: Built a classifier using web-crawled Japanese text (Reddit, Twitter) and open datasets to detect and filter profane words using MeCab and FastText.
+    ja: RedditやTwitterからクローリングした日本語テキストとオープンデータセットを使い、MeCabとFastTextで不適切語の分類・フィルタリングシステムを構築。
+
+awards:
+  - icon: "🔒"
+    label: {en: Bug Bounty, ja: バグバウンティ}
+    en: Reported a vulnerability to the LinkedIn security team and was invited to their private HackerOne program (2022)
+    ja: LinkedInセキュリティチームへ脆弱性を報告し、HackerOneのプライベートプログラムに招待（2022年）
+  - icon: "🎓"
+    label: {en: Student Volunteer, ja: 学生ボランティア}
+    en: SPLASH'20, ACM SIGPLAN Conference (2020)
+    ja: SPLASH'20、ACM SIGPLANカンファレンス（2020年）
+  - icon: "📋"
+    label: {en: Organizer, ja: オーガナイザー}
+    en: Tech-fest TECHNOTSAV, PEOPLEWARE CLUB (2014–2018)
+    ja: テックフェスト TECHNOTSAV、PEOPLEWARE CLUB（2014〜2018年）
+  - icon: "🥈"
+    label: {en: 2nd Prize, ja: 2位}
+    en: Inter-college coding event (SJCIT, 2016)
+    ja: 学内コーディングイベント（SJCIT、2016年）
+  - icon: "🏆"
+    label: {en: 1st Prize, ja: 1位}
+    en: Inter-college football (SJCIT, 2017 and 2018); 2nd place in 2016
+    ja: 学内フットボール大会（SJCIT、2017・2018年）。2016年は2位
+  - icon: "🐍"
+    label: {en: Workshop, ja: ワークショップ}
+    en: Machine Learning Using Python (2018)
+    ja: Machine Learning Using Python（2018年）
+
+writing:
+  - icon: "📚"
+    url: /books/
+    label: {en: Books, ja: 本}
+    en: Reading notes & recommendations
+    ja: 読書メモ・おすすめ
+  - icon: "🎬"
+    url: /films/
+    label: {en: Films, ja: 映画}
+    en: Watches & thoughts
+    ja: 鑑賞記録・感想
+  - icon: "✍️"
+    url: /poems/
+    label: {en: Poems, ja: 詩}
+    en: Short writings
+    ja: 短い文章・詩
+  - icon: "💻"
+    url: /tech/
+    label: {en: tech.log, ja: tech.log}
+    en: Articles & dev notes
+    ja: 技術記事
+  - icon: "🍳"
+    url: /cooking/
+    label: {en: Cooking, ja: 料理}
+    en: Recipes & food experiments
+    ja: レシピ・食の記録
+
+link_labels:
+  github: {en: GitHub, ja: GitHub}
+  linkedin: {en: LinkedIn, ja: LinkedIn}
+  google: {en: Old Google Site, ja: 旧Googleサイト}

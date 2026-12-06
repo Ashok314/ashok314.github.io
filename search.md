@@ -41,11 +41,11 @@ lang: ja
 <script id="site-search-data" type="application/json">
 [
 {% assign first_search_item = true %}
-{% assign home_page = site.html_pages | where: 'url', '/' | first %}
-{% if home_page %}
-  {"title":{{ site.title | jsonify }},"url":{{ '/' | relative_url | jsonify }},"type":"page","lang":"en","date":"","content":{{ home_page.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
-  {% assign first_search_item = false %}
-{% endif %}
+{% capture profile_en %}{% include profile.html lang='en' %}{% endcapture %}
+{% capture profile_ja %}{% include profile.html lang='ja' %}{% endcapture %}
+{"title":{{ site.title | jsonify }},"url":{{ '/' | relative_url | jsonify }},"type":"page","lang":"en","date":"","content":{{ profile_en | strip_html | normalize_whitespace | jsonify }}}
+,{"title":{{ site.title | jsonify }},"url":{{ '/ja/' | relative_url | jsonify }},"type":"page","lang":"ja","date":"","content":{{ profile_ja | strip_html | normalize_whitespace | jsonify }}}
+{% assign first_search_item = false %}
 {% for item in site.html_pages %}
   {% if item.url != '/search/' and item.title and item.noindex != true %}
     {% assign page_type = 'page' %}

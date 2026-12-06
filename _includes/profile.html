@@ -1,0 +1,122 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign p = site.data.profile %}
+{% assign h = p.headings %}
+<p><em>{{ p.tagline[lang] }}</em></p>
+<hr>
+<h2>{{ h.about[lang] }}</h2>
+{% for paragraph in p.about[lang] %}
+<p>{{ paragraph }}</p>
+{% endfor %}
+<hr>
+<h2>{{ h.work[lang] }}</h2>
+{% for job in p.jobs %}
+<p><strong>{{ job.role[lang] }}</strong><br>
+{{ job.org[lang] }} <em>({{ job.when[lang] }})</em>
+{% if job.summary %}<br>{{ job.summary[lang] }}{% endif %}</p>
+<ul>
+{% for point in job.points %}
+<li>
+{% if point.fact %}
+{{ point.before[lang] }}{{ p.facts[point.fact] }}{% if point.mid %}{{ point.mid[lang] }}{% endif %}{% if point.fact2 %}{{ p.facts[point.fact2] }}{% endif %}{{ point.after[lang] }}
+{% elsif point.label %}
+{{ point.before[lang] }}<a href="{{ p.urls[point.href] }}">{{ point.label[lang] }}</a>{{ point.after[lang] }}
+{% else %}
+{{ point[lang] }}
+{% endif %}
+</li>
+{% endfor %}
+{% if job.stack %}<li><em>{{ job.stack }}</em></li>{% endif %}
+</ul>
+{% for gap in job.gaps %}
+<p><small><em>
+{% if gap.label %}
+{{ gap.before[lang] }}<a href="{{ p.urls[gap.href] }}">{{ gap.label[lang] }}</a>{{ gap.after[lang] }}
+{% else %}
+{{ gap[lang] }}
+{% endif %}
+</em></small></p>
+{% endfor %}
+{% endfor %}
+<hr>
+<h2>{{ h.projects[lang] }}</h2>
+<table>
+<thead>
+<tr><th>{{ h.project[lang] }}</th><th>{{ h.description[lang] }}</th><th>{{ h.stack[lang] }}</th></tr>
+</thead>
+<tbody>
+{% for project in p.projects %}
+<tr>
+<td><a href="{{ p.urls[project.repo] }}">{{ project.name }}</a></td>
+<td>{{ project[lang] }} <a href="{{ p.urls[project.live] }}">{{ h.live[lang] }}</a></td>
+<td>{{ project.stack }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<p><a href="{{ p.urls.achyaben }}">Achyaben</a> {{ p.yakiben_note[lang] }}</p>
+<hr>
+<h2>{{ h.oss[lang] }}</h2>
+{% for group in p.oss %}
+<p><strong>{{ group.label[lang] }}</strong></p>
+<ul>
+{% for item in group.items %}
+<li><a href="{{ p.urls[item.href] }}">{{ item.title }}</a> — {% if item.also %}{{ item.before[lang] }}<a href="{{ p.urls[item.also] }}">{{ item.also_label[lang] }}</a>{% else %}{{ item[lang] }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endfor %}
+<hr>
+<h2>{{ h.education[lang] }}</h2>
+{% for school in p.education %}
+<p><strong>{{ school.title[lang] }}</strong> — {{ school.place[lang] }}<br>
+{{ school.line[lang] }} <em>({{ school.when[lang] }})</em>
+{% if school.thesis_name %}<br>{{ school.thesis_label[lang] }} <a href="{{ p.urls.thesis }}"><em>{{ school.thesis_name[lang] }}</em></a> <em>({{ school.thesis_note[lang] }})</em><br>
+{{ school.lab_label[lang] }} <a href="{{ p.urls.terauchi }}">{{ school.lab_name[lang] }}</a> — <a href="{{ p.urls.terauchi_students }}">{{ school.lab_students[lang] }}</a>{% endif %}
+{% if school.note %}<br>{{ school.note[lang] }}{% endif %}</p>
+{% endfor %}
+<hr>
+<h2>{{ h.skills[lang] }}</h2>
+<table>
+<thead>
+<tr><th>{{ h.skill_category[lang] }}</th><th>{{ h.skill_tech[lang] }}</th></tr>
+</thead>
+<tbody>
+{% for row in p.skills %}
+<tr>
+<td>{{ row.label[lang] }}</td>
+<td>{% if row.value[lang] %}{{ row.value[lang] }}{% else %}{{ row.value }}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<hr>
+<h2>{{ h.academic[lang] }}</h2>
+{% for item in p.academic %}
+<p><strong>{% if item.thesis %}<a href="{{ p.urls.thesis }}">{{ item.title[lang] }}</a>{% else %}{{ item.title[lang] }}{% endif %}</strong> <em>({{ item.note[lang] }})</em><br>
+{{ item[lang] }}</p>
+{% endfor %}
+<hr>
+<h2>{{ h.awards[lang] }}</h2>
+<ul>
+{% for award in p.awards %}
+<li>{{ award.icon }} <strong>{{ award.label[lang] }}</strong> — {{ award[lang] }}</li>
+{% endfor %}
+</ul>
+<hr>
+<h2>{{ h.writing[lang] }}</h2>
+<table>
+<tbody>
+{% for item in p.writing %}
+<tr>
+<td>{{ item.icon }} <a href="{{ item.url | relative_url }}">{{ item.label[lang] }}</a></td>
+<td>{{ item[lang] }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<hr>
+<h2>{{ h.links[lang] }}</h2>
+<ul>
+<li><a href="{{ p.urls.github }}">{{ p.link_labels.github[lang] }}</a></li>
+<li><a href="{{ p.urls.linkedin }}">{{ p.link_labels.linkedin[lang] }}</a></li>
+<li><a href="{{ p.urls.google }}">{{ p.link_labels.google[lang] }}</a></li>
+</ul>
